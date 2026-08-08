@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070d18">
+<meta name="description" content="FOCUS 2026 — Master your day. Build your future.">
+<title>FOCUS 2026 — Personal Development System</title>
+<style>
+:root {
+  --bg:#05070a; --bg2:#070d18; --panel:#0a0f17; --panel2:#0d131d;
+  --red:#dc2626; --red2:#ef4444; --red3:#ff5757; --white:#f5f5f5;
+  --muted:#9ca3af; --line:rgba(255,255,255,.12); --gold:#c8a96b;
+  --shadow:0 25px 80px rgba(0,0,0,.45); --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:
+radial-gradient(circle at 78% 12%,rgba(220,38,38,.11),transparent 25rem),
+radial-gradient(circle at 8% 75%,rgba(70,80,110,.08),transparent 25rem),var(--bg);
+color:var(--white);line-height:1.6;overflow-x:hidden}
+body.gate-open{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+::selection{background:var(--red);color:#fff}
+.container{width:min(1180px,calc(100% - 40px));margin:auto}
+.topbar{position:fixed;z-index:1000;top:0;left:0;right:0;background:rgba(5,7,10,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:78px;display:flex;align-items:center;gap:28px}
+.logo{font-weight:900;font-size:24px;letter-spacing:-1px;white-space:nowrap}
+.logo span{color:var(--red2)}
+.navlinks{display:flex;gap:24px;align-items:center;margin-left:auto}
+.navlinks a{font-size:12px;letter-spacing:.12em;color:#d1d5db;transition:.25s}
+.navlinks a:hover{color:#fff}
+.langs{display:flex;gap:7px;font-size:11px;letter-spacing:.1em}
+.langs button{background:none;border:0;color:#9ca3af;padding:5px}
+.langs button.active{color:#fff}
+.cta{border:1px solid var(--red);background:linear-gradient(135deg,var(--red),#991b1b);color:#fff;padding:12px 17px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.menu{display:none;background:none;border:0;color:#fff;font-size:25px}
+.hero{min-height:840px;padding:155px 0 80px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:20px}
+.kicker{color:var(--red2);font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:18px;font-weight:800}
+.hero h1{font-size:clamp(54px,7vw,104px);line-height:.87;letter-spacing:-.055em;text-transform:uppercase;font-weight:950;max-width:730px}
+.hero h1 span{color:var(--red2)}
+.hero-copy{max-width:600px;margin:28px 0;color:#b7bec9;font-size:16px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 34px}
+.btn{border:1px solid var(--red);background:var(--red);color:#fff;padding:14px 22px;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;transition:.25s;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 15px 30px rgba(220,38,38,.18)}
+.btn.ghost{background:transparent;border-color:#7f1d1d}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:600px}
+.stat{border:1px solid var(--line);background:rgba(255,255,255,.025);padding:18px}
+.stat strong{display:block;color:var(--red2);font-size:32px;line-height:1}
+.stat small{display:block;color:#aeb4bf;font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin-top:7px}
+.hero-art{position:relative;min-height:620px;display:flex;align-items:flex-end;justify-content:center}
+.hero-art:before{content:"FOCUS";position:absolute;right:-50px;top:20px;font-size:170px;line-height:.8;font-weight:950;letter-spacing:-.08em;color:rgba(127,29,29,.22);writing-mode:horizontal-tb}
+.hero-art:after{content:"2026";position:absolute;right:-5px;top:170px;font-size:120px;font-weight:950;color:rgba(127,29,29,.22)}
+.portrait-wrap{position:relative;width:min(560px,100%);z-index:2}
+.portrait-wrap:before{content:"";position:absolute;inset:12% 8% 0;background:linear-gradient(180deg,rgba(220,38,38,.25),transparent 60%);filter:blur(40px);z-index:-1}
+.portrait{display:block;width:100%;height:auto;max-height:680px;object-fit:contain;object-position:center bottom;filter:grayscale(1) contrast(1.16) brightness(.82);mix-blend-mode:screen;opacity:.95}
+.redline{position:absolute;right:0;bottom:8%;width:2px;height:180px;background:linear-gradient(transparent,var(--red),transparent)}
+.redline span{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:10px;letter-spacing:.18em;color:#aaa;white-space:nowrap;writing-mode:vertical-rl}
+.section{padding:100px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}
+.section-head h2{font-size:clamp(38px,5vw,70px);line-height:.9;text-transform:uppercase;letter-spacing:-.045em}
+.section-head p{max-width:430px;color:#9ca3af}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));padding:28px;position:relative;overflow:hidden}
+.card:after{content:"";position:absolute;inset:auto -20% -50% 20%;height:150px;background:rgba(220,38,38,.08);filter:blur(40px)}
+.card-number{font-size:13px;color:var(--red2);font-weight:900}
+.card h3{font-size:24px;margin:8px 0;text-transform:uppercase}
+.card p{color:#9ca3af;font-size:14px;min-height:72px}
+.card .mini{display:inline-flex;margin:18px 0 22px;border:1px solid rgba(220,38,38,.4);padding:6px 10px;font-size:10px;color:#fca5a5;letter-spacing:.1em;text-transform:uppercase}
+.store{background:linear-gradient(180deg,transparent,rgba(220,38,38,.035),transparent)}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.product{border:1px solid var(--line);background:#090d14;padding:24px;position:relative}
+.product.featured{border-color:rgba(220,38,38,.7);box-shadow:inset 0 0 0 1px rgba(220,38,38,.08)}
+.product-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.badge{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#111827;border:1px solid var(--line);padding:6px 8px}
+.badge.red{background:#7f1d1d;border-color:#dc2626}
+.product h3{font-size:27px;text-transform:uppercase;margin:12px 0 4px}
+.product .sub{color:#8f98a6;font-size:12px}
+.tiers{display:grid;gap:10px;margin-top:20px}
+.tier{border:1px solid var(--line);padding:14px;background:rgba(255,255,255,.02)}
+.tier-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tier-name{font-weight:800;text-transform:uppercase;font-size:12px}
+.price{font-size:20px;font-weight:900}
+.tier-desc{color:#7f8794;font-size:11px;margin:5px 0 12px}
+.tier .select-tier{width:100%;padding:10px;background:transparent;border:1px solid #7f1d1d;color:#fff;text-transform:uppercase;font-size:10px;letter-spacing:.1em}
+.coupon-box{margin-top:28px;border:1px solid var(--line);background:rgba(255,255,255,.025);padding:22px}
+.coupon-row{display:flex;gap:10px;margin-top:10px}
+.coupon-row input{flex:1;background:#05070a;color:#fff;border:1px solid var(--line);padding:12px 13px;outline:none}
+.coupon-row input:focus{border-color:var(--red)}
+.coupon-row button{border:1px solid var(--red);background:var(--red);color:#fff;padding:0 18px;font-weight:800}
+.coupon-status{font-size:11px;margin-top:10px;min-height:18px;color:#9ca3af}
+.checkout-summary{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.total strong{color:#fff;font-size:28px}
+.discount-line{color:#86efac;font-size:11px}
+.diagnostic{background:radial-gradient(circle at 50% 50%,rgba(127,29,29,.1),transparent 38rem)}
+.report-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:35px;align-items:center}
+.book{height:440px;max-width:320px;margin:auto;border:1px solid #8b1e1e;background:
+linear-gradient(140deg,#07090d 0%,#141821 48%,#07090d 100%);box-shadow:28px 28px 70px rgba(0,0,0,.6);position:relative;padding:28px;display:flex;align-items:flex-end}
+.book:before{content:"";position:absolute;inset:16px;border:1px solid rgba(255,255,255,.12)}
+.book:after{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--red),#450a0a,var(--red))}
+.book-inner{position:relative;z-index:1}
+.book small{color:var(--red2);font-size:10px;letter-spacing:.2em}
+.book h3{font-size:38px;line-height:.95;margin:10px 0;text-transform:uppercase}
+.book p{font-size:10px;color:#89919e;letter-spacing:.1em}
+.form-panel{border:1px solid var(--line);padding:30px;background:rgba(255,255,255,.025)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field label{display:block;font-size:10px;letter-spacing:.12em;color:#aab1bc;text-transform:uppercase;margin-bottom:7px}
+.field input,.field select{width:100%;background:#05070a;color:#fff;border:1px solid var(--line);padding:13px;outline:none}
+.field input:focus,.field select:focus{border-color:var(--red)}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.banner{padding:60px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:
+linear-gradient(90deg,rgba(220,38,38,.05),transparent 50%,rgba(220,38,38,.05))}
+.banner-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.banner h2{font-size:clamp(40px,5vw,70px);line-height:.9;text-transform:uppercase}
+.banner h2 span{color:var(--red2)}
+.banner p{color:#9ca3af;max-width:480px;margin-bottom:18px}
+footer{padding:55px 0 28px;border-top:1px solid var(--line);background:#030508}
+.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:35px}
+.footer-title{font-size:11px;color:#e5e7eb;letter-spacing:.16em;margin-bottom:15px;text-transform:uppercase}
+.footer p,.footer a{color:#7f8794;font-size:12px;display:block;margin:7px 0}
+.socials{display:flex;gap:8px;margin-top:10px}
+.socials a{width:35px;height:35px;display:grid;place-items:center;border:1px solid var(--line);color:#fff;margin:0}
+.copyright{border-top:1px solid var(--line);margin-top:35px;padding-top:20px;display:flex;justify-content:space-between;gap:15px;color:#6b7280;font-size:10px}
+.gate{position:fixed;inset:0;z-index:2000;background:
+radial-gradient(circle at 50% 45%,rgba(220,38,38,.13),transparent 25rem),#05070a;display:grid;place-items:center;transition:.45s}
+.gate.hide{opacity:0;pointer-events:none;visibility:hidden}
+.gate-box{width:min(760px,calc(100% - 32px));text-align:center;border:1px solid rgba(220,38,38,.45);padding:55px 30px;background:rgba(8,11,17,.82);box-shadow:var(--shadow);position:relative}
+.gate-box:before,.gate-box:after{content:"";position:absolute;width:70px;height:70px;border-color:var(--red);border-style:solid}
+.gate-box:before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.gate-box:after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.gate h1{font-size:clamp(44px,8vw,85px);line-height:.9;text-transform:uppercase;letter-spacing:-.05em}
+.gate h1 span{color:var(--red2)}
+.gate p{max-width:500px;margin:20px auto;color:#9ca3af}
+.gate-langs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:30px 0}
+.gate-langs button{background:#090d14;color:#fff;border:1px solid var(--line);padding:18px 10px;font-weight:900;letter-spacing:.1em}
+.gate-langs button:hover,.gate-langs button.active{border-color:var(--red);background:#17090a}
+.toast{position:fixed;right:20px;bottom:20px;z-index:3000;max-width:360px;background:#0b111a;border:1px solid var(--red);padding:14px 16px;box-shadow:var(--shadow);font-size:12px;opacity:0;transform:translateY(15px);pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:translateY(0)}
+[dir="rtl"] body{font-family:Tahoma,Arial,sans-serif}
+[dir="rtl"] .navlinks{margin-left:0;margin-right:auto}
+[dir="rtl"] .hero-grid,.report-grid,.banner-grid{direction:rtl}
+[dir="rtl"] .hero-art{direction:ltr}
+@media(max-width:980px){
+  .navlinks{display:none} .menu{display:block;margin-left:auto}
+  .nav{gap:12px} .langs{margin-left:auto}
+  .hero{padding-top:125px} .hero-grid,.report-grid,.banner-grid{grid-template-columns:1fr}
+  .hero-art{min-height:500px;order:-1} .hero-copy{font-size:14px}
+  .grid3,.product-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .container{width:min(100% - 24px,1180px)} .nav{height:68px}
+  .logo{font-size:20px} .langs{gap:0} .langs button{font-size:10px;padding:4px}
+  .cta{display:none} .hero{padding:105px 0 55px;min-height:auto}
+  .hero h1{font-size:55px} .hero-art{min-height:410px}
+  .hero-art:before{font-size:90px;right:0} .hero-art:after{font-size:65px;right:0;top:100px}
+  .stats,.grid3,.product-grid,.footer-grid,.gate-langs{grid-template-columns:1fr}
+  .section{padding:70px 0} .section-head{display:block}
+  .section-head p{margin-top:15px} .form-grid{grid-template-columns:1fr}
+  .book{height:390px} .copyright{display:block}
+  .copyright span{display:block;margin-top:7px}
+}
+</style>
+</head>
+<body class="gate-open">
+
+<!-- LANGUAGE GATE -->
+<div class="gate" id="languageGate">
+  <div class="gate-box">
+    <div class="kicker">FOCUS 2026 ⚡</div>
+    <h1>WELCOME TO<br><span>FOCUS 2026</span></h1>
+    <p id="gateText">Choose your language to enter your personal development system.</p>
+    <div class="gate-langs">
+      <button data-gate-lang="ar">AR 🇲🇦</button>
+      <button data-gate-lang="en">EN 🇬🇧</button>
+      <button data-gate-lang="fr">FR 🇫🇷</button>
+      <button data-gate-lang="es">ES 🇪🇸</button>
+    </div>
+    <button class="btn" id="enterSite">ENTER FOCUS 2026 →</button>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="container nav">
+    <a class="logo" href="#home">FOCUS <span>2026</span></a>
+    <nav class="navlinks">
+      <a href="#home" data-i18n="navHome">HOME</a>
+      <a href="#pillars" data-i18n="navHabit">HABIT TRACKER</a>
+      <a href="#academy" data-i18n="navAcademy">ACADEMY</a>
+      <a href="#diagnostic" data-i18n="navDiagnostic">DIAGNOSTIC</a>
+      <a href="#about" data-i18n="navAbout">ABOUT</a>
+    </nav>
+    <div class="langs" aria-label="Language selector">
+      <button data-lang="ar">AR</button><span>|</span>
+      <button data-lang="en">EN</button><span>|</span>
+      <button data-lang="fr">FR</button><span>|</span>
+      <button data-lang="es">ES</button>
+    </div>
+    <a class="cta" href="#store" data-i18n="startNow">START NOW →</a>
+    <button class="menu" aria-label="Open menu" onclick="toggleMobileMenu()">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="kicker" data-i18n="heroKicker">FOCUS 2026 • PERSONAL DEVELOPMENT SYSTEM</div>
+      <h1><span data-i18n="heroTitle">MASTER YOUR DAY.</span><br><span data-i18n="heroTitle2">BUILD YOUR FUTURE.</span></h1>
+      <p class="hero-copy" data-i18n="heroText">A disciplined personal development system to track habits, build consistency, learn the process, and create a stronger version of yourself.</p>
+      <div class="actions">
+        <a class="btn" href="#store" data-i18n="journey">START YOUR JOURNEY →</a>
+        <a class="btn ghost" href="#pillars" data-i18n="explore">EXPLORE THE SYSTEM</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>365</strong><small data-i18n="discipline">DAILY DISCIPLINE</small></div>
+        <div class="stat"><strong>4</strong><small data-i18n="global">GLOBAL EXPERIENCE</small></div>
+        <div class="stat"><strong>100%</strong><small data-i18n="precision">TOTAL COMMITMENT</small></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="portrait-wrap">
+        <img class="portrait" alt="FOCUS 2026 founder portrait" src="data:image/webp;base64,UklGRuxJAABXRUJQVlA4IOBJAABw8gKdASo5A0wEPnk8mUkkqasopfP48WAPCWlC18HiBS1adjxSM6566iWbWfERW61Q3/4+iz4r/l+Mf5P+p5Bhpz/y7IHUjyP8xPwuDfMXe0tDXo2bkrzDd0Jkg7w0t8udbmXSKPMOO+SCVANIjHl4gSJvl0/cuYvuSpePwNLNijKlIn+FlVU+gSsUpwJPKWvK3c1GhVDQ0MDfNh5p4SDyI7Q2xx7t/wVl7Uw3vAmHYIwI6CErJPgt7syyn95lR7XUw1SenW8Fuft3EqYBXU6CoUz/ybNAkZABwd0A02wtpTqhNnW2lJ8vdGJAL/9FAxPgV6ywComZyNISvBheXw9f0/Uub5dPUCiBTqZWBj7i8kwOcHX0CoHM1ATZC3AIHJt32eD8vWiFTKG5+3dPWoz/+el0/cuYJ0KSSVjBrspKc8Nutmdz7/AmyewLQlcA/KmX/4suQnRV/sEM7HEfajWWqCIEib5dP3CCuLweJJMGe+l3mrPJs78MJorNxaVobvw63XmDPV9tisjfEJjwbNUE9yh+9lKj6S8ygTRTTeNVvwfTafMMen5KayYbPH+VbLJxcbPMTI1+AIOT+o9SnT8rNncLQQXFpejLnCRc9bHk9R4GlC6fU5NldcHS8P/5Pwm+W15KR0QJHX0/Txw6G1JGfiLDt9gOa18rJerGfZMWgtRZAra7DF4BnGmht4V6+gU3y6f+RQUl5jfX8HURe4rumnYJQkyqKJZcwwQoXIfuxe2jhzNdUWGifMvBOVmo/6kokvntMblz0r82/LzG+XR8DiVetaUXY6O1VsjsDvo6kjl05y9w9QeCTBu7SSNl6DQlYnhtUl8uo22N8tr03tKpWSelnE9DsbQx6mOcVyFntjpVW9Y6oLXykM3fu4b/MMS0ywjX6CIEib5eQiuwF6BTQaSkvT+zdqNlOYQuq4Y4sxEkJ0+varobgigvIFz/A/LaMGB1JGCiH3H2rz/QHo8Q/lBcoyiSWCojTrxV5ANna/z4llkb7+R2QdTkzuFODpAU4dDtHE3y6OrriIuOmklMgJyYDnjH/s6ZOGGWzKLy6+PJAhJD66jfNBQkRSXmN8uosvJE35bXr2TtgKCNaNDOX4Csd08ZUOOBm/E2to08GvTppnmwIpw4D8zB5HcApw5/HQgEfcow5vSy77wDs3cYLmfaAE9RLJNv5Yvm2vv4b4J6gjfYLsDN/UsPv+FRRwWtuE5To/cr310dXwpSG6CauGc7OzC615w5u8zeMkc4PRcFp4Tw9BFSfQlNDeGDXTKmBXrEFhkzDnAiV8DAFuUl5aBJG7potUO1cSDVqwnqg+fCEFYKNvDOXBFVG0aCWmUC4fHasAKP6xG//sQ77yNNtwjkmwBBf+QjuHFyTWGTgI4pQFvgUOuAwDlqae6mnagjhEM6OkpJ2DJr/Ge267MixcNJmV1kma6gN+I1wfSgbIavAUn0i8CQUJu0xDInqf8XzjhABHtqs+YUSJI/Iat4gt9OcLL/2tdqlZYsdUJSfCdklqxJEl8x5uA/AZgCi7zAZtS8xvKT1aZnJcFSQCt0SQNpPgkr9+ydNCHSTx5x7iJrVIMAKw3a2dXOqcmb3j7gTGNIcJFF18yKKVznprR6Azu1mNZzE6nFozyh/wleMaMlMVo0DdJGbMmHD/5h9DCcFjSJNOUgppPyiCJAuBUOK5D6yJwtFApLh8R/34g59C0z2rtguKWUHzc4fOBJtiwcup/VfAr9jW9wZLVPd4fIaCzqgXg4nCUmXWZ42vaKTjB++60AAP0ZvLNozVz6+asrNw8wvV0VHLbo/x9PqMQwt8D5U6OHBgdgQKHnvu/pxqsRQzOiXG+OUUt4kPRKii1jiEWYlgPaVJQjDoW3p4uUAnYETAtk0kTMglAPsdWVmnQ3WhbH16j6GkCYXBPxaTJreqz8qCdsutgjbzIkq5J2gFF2WSkOr2TSUArJdgZAC0/vKKT96/s53LnQ1YG1qLrp9PqPTjR5BGGqhySgghG1FK/QZLTNpCF3Fl10Q7H9aF+9iGtpmbChAe0X0QbqJ47Quqqtm02IQeoOcYbkzQG3YuTe5UAXOoQfJVvctKyMVowoEAH7AAeluLZcUv5dP3Nzab2iNOXxJb5nIADoB2R8t9AMIVQTLZWFJSNRIe0dcoVqxzoCtFxmTot9/4L/oejTRd8CBLFCjoWSDbeQ23MQ6Av9atmEn7QZ6z/K7loMBgBzzzy+wlz2mpjBS0UvXjNJT6+q5EOsEM9lfVfZsUuiqGcbIBgEnDl3CRQqS1qWifXTRDxDmmHBSj/ilxj9J1D4Rk6g+dCj83DQNLM/UpuTUnScDCYN3k9Q796WOwwnF6I7mXVNgmrJ3Kq1XQxiXSjhLVYymd7lulZ+ZE4fNq019wck0aO7M+3aUxwgvHV49dq5kI1/gySdlY57+OauLK9MtPjHu5C8v9fh9k+caIU0gYXd6CONeobBPSIUhiP7rOjB1DLFNc4SbExV8RFuKSJCv8evhBut6nIJxTd+EQZpAAxqRg7c/w/PZHqPj+LROVHKv3iG9nXvcEGrELcWau5fvOwVDh29KbzOxob2sZwN5xjUMiLE319VyJpPq/rZEsrY4JTxxB2e8NwUEEAmbyvkjKEQ38dXO1KC0ScjeSXfKTGSkI1lwCqFJs1jpvyyVzxd9Sx2GQtbIWPiUVQtZJ5x5iCbiyZXExNalsInmA1vwDjOw+rWUfYIPVcCgTwstEGIOY+8EHJm9tYioXQ9ZxLjZ+LOQgKoU4ZDdXd4hB0cZfggBSN2TK54hK12pPz16EHuV5YnucrABcUmffusceLMCdExxFRqqshgB3otClU1SkvZPhC88zj5A2ZGOfX/JNdYvbG+aCIEjvARXcG0CXR/kIHQSt6aP+zHFpaChid+ylgwgPAxtoAiE7A93O9d0DvoCLI4tg7Dqy/+Er5bjMBjuzJnhNR+HX4jdDog6FRnz2cCXoDLOe0sBHRQCQvxM3rzvFW3tFjfLqYoXKJiHo2hXFOMXSX1/cDMP/KcGnVPhml4QfJcM+ZnU/w2oAsLeiK89zmJEN/WGM1z3zpk9vFvjQ3Sa94GwE51aeTAeb+JCYzuLx2Ib5YyqU4idxkJL++IJe8AGjYcB8lUqH//YC9Ik27eS+ZA6KZzBHVfHF1clBM5qP7E/3QuHGuuZMy54tGZklXhaR89j8jl0OCrP8keyOtWSSJEPF6j7qzifHG7va8Hzranc6jQI1ERmZLCaBKpjDig5qyIcGndCqQ/Iap8Gh3QkbvW+IAKb79JAyCX3iMqjeU3b6Xf5TTTM/1nQCRMj6cSrAnd3Xk9JdNN1MkIgkCVXImk6i0kYu18YCYxdLZJdzD/PvNk7XWQPl3lhKtkKOtDPyAujz/IC1qYTl7yfuWW1YxdLA0RAWAdIAjE+cWXtcDwGYhKZr3r9FLC33BtH0SARLLAYZfXqoIi2f+WjR8LRzjPAfYh3yVkZAbrpoWIOxutlOR7IJvl4/BIpKumqRUysYEWA+KURT/Nq2vlRVdUMt3+YnAD8dRtCneeLIMGP8lbL2s+GOFKsAVxZJkBc4PpYVA6q8BfpJD6cpiqTO1oz2OwhT5eZQJAJ3ug13Rw2PUM3LPRWAKZrynXIlSo9YgbrLrVemtDID+kGLipmuO9x8vOf+ULIphtJQnzy5G7lzKGHiEcez03ZMcitTVC+6R1006imY9ufdBUp6/MWDXR3mOeTmyeSg8NUv9r2199dy3lJd+1cLCsrfth5PkZ/xYyF+c0G+I6X+o6Szafnb2lP1ApTkinyKqpWWJHHUveCxLPiF4rCtmuPkMZHrQ3s04deD/EkFezvXmDf/Y7FEEw86m1L4ARAjl+sv9viSJxJATFzfA9LeCRegXGn+Yf8qLwEOpFqQFxp4P6ZrgV2C9RxnRSRB0tRBOPar8sx7TsHl7duGD6z2cRXNABanI7B6RX1K8deqZL3DU/mDX//39nf58Ih6W9Usgk6Pd8CNBVr1Kx7/jdQpt9wZ+gba2R5fx6AQ/qjDlJ43Yz3JZDsvEEHdqem9nbO6o6IemCtoe0NiDo5+cmffhgFCr3igE/iPt5j82DF9gRNa+Zw0X4hkWqWfzsjSSF2o1VPrmz3tId4dncJA3y8odHx5cX//kqi9dRnOjsxdnyZ+iB+sBIYlokM5k75irV3hhEXPSIvDEvzfxG/spcmMl0IFhfSpH73hDPG4WcGsS6DaQQPVGRg+6mr4Kzr6rjRGxuVLHabGbmO7lHhdXJldyd7yvlzZdzSkxCJMTDEW/4IE2e51+dxHDdEvDsqBOVeCY8ibqCgfRLZCOgU+AriMo4EWpMfbmTkpQMJ4/4VA/YCNGQ/doPoWDXvZJQEAuHvg928n3OoGot/+Cdmm+scMRRtfTw8lCN4qp8vKKQ5Ghg3Aj79qc1EicgfUCiCOusdbWgK304QuUJ306qiqxYwYC2JAAny0I5OzmzNtKQcqH/u1Tj46visXBPeBfGVgJng0tBcj8Y+JpqVUNeMYM4DfvJlO7Y1lqJoNEL/0V/m7Sj4wuhFbjX9CZGSmTsj7rAIhNJYjYCirGU8we+zOmGSi63I4l7bWOt9dtyGqMa68/NJaBE8Bxt/ybYZQBVBdnN7jzZCzq0vo3e5ccfg0dIvu3ucRuIDmcr3kgdjHI85y5UTegAJH4rPlRNC+jNe36oxBV3Y4ZNFUr2I6j1FH0FrLjdqUufJRZF98JhvTnbeN6pwjAoE5L1G2Ufm/gxjhD4ngHLwjUD0KmeeE1PMApcAOuRd08rdHUOMJhgqIW/INRZJ7gcNBbLn5BJkP0tjyHImPLBrG1cGFXcMp92Bu3Z2hOggtfWggOix6n/ZIMF7SckZYgOFJGKLUMAiFA/D655Zws+/LVIqW6pg96WEX4mq//dhWc3lH3CtWy6mGJa3W/8c5CD/YQ366lSSPrhMeo/3o9pEUVC1oB/qJvYv+yLVIxKll4zSuq8Ll6H1YliIdCVgHG7MPtxiKf9slnB4GLKycPg2m+IBEfkXrNjkpAaeduB59Gf9MEcEIJzMUz/P3HMUzuGHd0yuFKPN3L795MRpHsRasAAmXtkwzoRDkQHKjdJWLJLPKS705hwjPvDq8cv/TB2pN3BotItZSwhpWeipSDQfaBDPjboq8rHiNl0C1FQkpyDmYqWXcZWwl8B7PAvpZJDrG+wNBOJ/M2KUp2d9eZEFUcrvQNMdLmVT/7dVz3EDSSa32CFNv0b7XD2U7Y0gP4UKGcKgFeWqW6MpLiKR4FbL2giGE1HBKDRWjPmBtUrU9MN1Hf/S7XIOKrY/dr0vjZ+HPBk3oRk4tCLktmqYFNMEvHhKAS+rXIqO4BaYl8b6jZ6PwXIcZl3bKGHkg6PrTpJvYV3TMJWDN72j63Iy+JScmUuT3t/nRTRsA+Zfl+VFwc1hOfV4zQByz2SPRYBt4Q7BvZmAzXFFo+zZGRXAEC2f0f5sGyPZcpC4XD8yeTCicE9KGvOKpP7EY5zqQ5jVaptthYUC4unHiCFuRPDfji0xU/Xy/GH3V7P/ROOR7SACMyDT8Z7QvvX5ZBpTK6Pxhsq6rJSkTQBaa5+FULXdv4NI6Rb/WIWybSCjq6miARpYyPNzNlBIbSY+WkaU1raAOaQW7rGw/KBT5uTy5FWGlBlxi9rzs+SkuZ/BlsRXWYA/MpwTYrsQ53WNGBCNYU0czFTPJsU0dhHpuVP6fL3jcXN+F+n4LcLpui2V7wKdNbb9BCNtkKRfHpyvxpeBhvrQBGU/mLtiiJ9km6zU2UJAVSjq2Em1anknIohQtt/1lp3Ldbq4pPqro9gUDcK3l5fer+2XjcBlMkc6DB/8IaY2hI73nYkn0dakmBrmCZc6OqoOaQn54mXdvan8X9/QgO+OAeiKy/vZS8/J3i60bHvAEKSVlrgePfqaYWnXjLRAT93iwGZ7TWvvN1CGr8O8qV8CxCkh90ULaMlfN0FHp8D7puoKruUgEqgZXlS2MzR/AR0ntDMslHEXjJ9LkJw3hQT73TdaY9zjvRFU0xjAAMfzPoKMZ3Gsv4jB1oqFZourmOH44Jc1A5rNZ8YDynhX4+8178Q/nSCao5+nHE3mMMsNF3KdI7caseVYgtflULYNJrBS+QZPJY3iFsEJV8WGvk+Q/wCoPlL627shbz8vu3bV7dccusGhKpwsRm2VzPNKtW/7hlE1VRqNl2MBK562KI6/S9qV3vthJ15buYZG5hsjyVXHm8mpz599heiDtnlqeegBPZfQfOHnkfcGd5ngIHujou38nbrItSU3rJIu7NMEdH0vL+KiBwO1puao29SKLqoC/u6GuS/EenPOhblY8sQRdZ4+9q1lf0sOvudfwYYH2mVcv/1V6wDNM6Y6t4AimCXlSBVQ/0VuXMb46hKReeyQQPWGQ5696bKT05dhRz4hBYePGOQ5OvMJZFwsL9/TbIah8Oe/WEHqe/rK7Az56dXDbM137gZp9tZKLS2Is+2gwiBKoP5jB1L0WdvAWUsqikk1iizRaQoq9i1ls6R0Uc0PPODUMhs3X/kL6et92okZAMX/An2sO2sznvGB8JzqaUtP/7d8hrTHgmruX5ZZI0n+KlUgU+fiI6ehPqS0lIk7O0M3wsvQQJVkiqoOgChKTClq1+cVCMsUintCP5zk+6VM1JLhcGNHH36UJhwOndsV4T2my2T5mGNpl/yX6QXQT/WaZ4rnZDbfkE4OU8tBK3b6TzyFeFuSY6gjQEKesh7JK18q7ngsTj94TU1pgXs9OrzlExdjrNSteO17E153GyLiOEgasYzkb8/dNRTkTkLyocXn7FR/dOks3EACk8IJCCcsqzhEwjwMOd6yJoOqPcHuz25ihyI4LxgzC2oEREu2TGyV2btZGOW49fAM0CYX5bN1Lw+4HbI5qWLf0kWtzi5yaWpJUw10gKcRV2s8V/M6PXcE+bcQBUszNybxqMaLvzum97E9eDQ0GkPvWgDlJgP5j+pmCvmMcO8ficVkNupKpaOBaCpvEqIuvpCw2w1rHcIAhfhLu66C4geIdaoTb2YckE3UM3yCEQnE5RqiqVJZz8OMJk1NQQlDiBvVP2ZmgQtCkn7K8rX4gJJrH/9IxaR5yZ6m9026iIDMqU8AeagZ2eposfqQgH5rccTyy70UAcbuBQUhACLFNgcs0WUCiBI69Mga6WeyQYdH6mrTn/peTOfALFrdTg0VBCT4JkmDbIJgBOcnIVDuXMhwnomWwj7ETlR2cGNyxe8RELInKSzt14FvpqQJIL1jCMJVGA5S9LnZUG/MhJ0kGB1LByzfC6gjVbBcBho+lElRtvQZCS954roycjwbsGkXv759wza2zesf6LRa0T9c5X9fjwup+Ns2shjHRBs2S6Izi8VHp7G4hgbOubBjChYyTZ5QJJz0sJ0w5EkUdkR3TYXHydEcK0+IVqlQC7N204S1/XO4lc36AsDeKo/K+LCyeNgDzF2jLtyNORsVygQHYhB/fsrzuWTEMdIPpJxX13907vVXfdwdqA0+rEa9Lu69Y9bczkVb5ZF1AkQaHIaDyvvOS7eK0+EL7sq9LpNN1ctGd+TfWGbmoozS1ILFQm9noT4NnaDO57MOg51vh8kmmYH8vFBlx7d2uZ17nfRb3+0QFl7yR1Mz1JnpYATHcvXjbOl/qSBGnaQuLBVuTYSnYDjeY8e6iaV83tun/rzP9NtT4zL0m7D6HsZQdiqgCryQsUw/RnaC8RhgnTkiK+K1RZR3bqygaAi9/gzbBcL/5UuNS3In5I2CcQJE3zIIIAfqbGT1oJ5vfjtYLHx4J0zWv/2fP6jxChvKzWPR7AvPQkOYmwdGGKT6qVusLKTqTdcyPrTBZVLOtdLGmV7k7bsmmTdOSsUo9w8I0/X/aguegUvAeDpAI3crwExL935zkZb3NYueMaBs6QAT6VS+nqkz0+hbUztbXnWwev+0GsaDfae2X10BNTHLFxzyLuwD5rTLNofQeEf+Noo1e2Wg+c3ecPcF52YrIEa9QWisU2zC/6+6XwVfxY0WJL5BDVLTYTxi5+F6Rg/29JIMXqPop0FoRUy0vmaxdXkAAD+26wD7ki5y9PZW054Dg6ibTBtrrUroZ65B+o6CvOafU/C9L4Rs7n0x11SV+OW9lH9kKqWvjiUSRKyMomLSTvvmaqBZOrOTuyiI7YYoYgU2JpmLVMcwdh0DOueDCRkP8QaKOjxp7RPXsDrrVRTzepL5LcNE7RQUXstZQaoU85FhEKcXM73QDLlltPyX1j1ex4eQwT//2I25rK6RFZKLdEZvTX22TRxI8POb2u8CGZpOe0yeO2rwuS+xWjhQoi2Tofq88QYrbwfeGcmz86AETWG1tK1SHwlV9xSuTlhrOZrwZMdUbxHwW5rcrIoqFTwcW6CpZ2eIway9MRMnk78C+0DpRE1RGdKJz+0ccMTevALcZNOALTQSuCQAAPqOTtf7dPnVpGpvRzHECXJSas5h5wpCsX08kiovN0xQov4QmFmCywm1CAe5BAcv/KpAAebromsfbbnNKxwnTaW1cGGyMzomeIS33Tu+IX2Ko0hXyq2t6Wk7swAfwTmrbjqapvqvJSTDKPGtrbD+SAXPn5zHCtA8LpoMLA9E/HKZzM04AAFNawVnTZLHlg8vUlCGNkBn+R+1FiWyAGOEaDzWeaHlo3qQkfER/6aQNJUkWwobMWMdtSGD1N3Ut56o9B6gSJtdk9jBW7Lx6RUtIZbdcINNAYMpy5gU6dRKr0gnzubR3PmBZbDNhJHu6iRBJWiwyMjf5dh3bylAu4BkwG+O4NQGc530TjuhNc7sZeC1tMQGg6T3j0YIWMfApWwOiRV2Yei9TM6Jn69VMHhiygtcu9gLrvKej3VuggPZs+8P6mdpzvjhosKKkM7lPSgT1zz6Pun6453KrMpyHsw2A/PfovTw6h1E5O9AdiCghKCdA7VYVISBh9L1GA6gIJ/kTeYK5N3yYOFAz89zyeYj0jsBoLfGKjsiAtHxP2PM/9ymZrlUWS03q4K206vOOguex1irtnrwVoVfz7Re5jthIYJHquHYn+uCfKn3x51PiH39ftUkUSZHYDV//clE5zKBUDHB2brGrwWh4ycrJrDJSfXwFXXF3fWZdfBOSFtqbw73y0CLYmskGa7Kve+mHalr1PsX5UhSlCIbo7jayuwd62gAtnWAAAT1iP1aOPedpvrGZNH40Q2KhYMiRsk+1Vh777E9MSlJrEF16isM09/pUfxkvYOUk9piCCbX5War5Sp/t4dPslq43z+skQ4PbQ8TlHvt/TXgs1MwZnTROi+we8/ZFNb3mieLKP2njORrpjEFBublycQJ0A8le4IYflvyo4WU7eQQS9+SZH3oZVpS9pZEAAFYRANxSGpQatoOrl4A0EFFSzp932yDe9kxPcoQM+LUS4O05aElcwfSH7JnqGD+QjLUZnYGpSm6KkXDAByids27tAEVRqUh2mfK93QqL88MADV9elrKhcmxvOWkUc9usCoesD8XhFT6csh+Gm/YjOqSj1XHtNFUNv0G11joEQMwdl85zVUhL68hXqBJSAf/vezS06j+0YFQB4AqSagUd101UUwrWyUTGUY4vGvNawU9FE7WLkvex2Jzo+cm8B3AlXqxYGnVsZaC/6xRWP1726H9o0J6aLNjR6LMHRi1rg9/o1ruTkCFwUWe6aBdiQQuz0IkrJWiOiHNSxBX5DB5RJLSLixwLDqOAh0tBZhA6rVNkOPZ7RRx4XWtHkrBX37t/3Z07YDJ2DIfYOxuFZ5LKcKFpOZe1VRzcLX5CQB64QpJixMEVkV8hKKSMM1VRJqKUfFv+DBQxs1w5RRCKy/HyAIpxZiDuZoW5UQ4+GMwAB3R8Z1vLHsP0R4hdBlO5hCyeyC5UZLa4BNT86K0gwnzfpnG0ShYqfRGLK5FS8QwHnjBqzskAEXwtEWVRe47WIsfnlFKTzb+e+us63v8nIGEtx6S6JpsflJL49V8ikZTtdGtSAWJW0cIizzoJkTvjrL/JdhhS41cl+0KVv8vuYgyxIe+BuADebk3xMSdWC66onUZzE8JliNg3xSYS2qgrYxatfbHU3kizOOrd2PK/OzQCsKH5qVXH3oBdC3p20SBc1rGL/ykQvPkCZ9g8Eh2HSUmNCiyBTpY+eVSARqZn2zdMFUjxJLDOGp8FF0v5Tjpjxi4hfMd4o0J89P/VCoIEG8URMiCvaULRLAmPBhF0cI8MfNkAjVsJgpAyA/CblaTANoFZg29ywSnmWvH6R/6/pLAAMsozfeZVjwG/tpugvfvkFENcR36DxqTWdxPI4JTL9/mCMIDcbbXWp9FDvTKLI5tZITd52SOqn6rKTSZRoKl3Ii+XeOAtf37QA0Ivh5fuELzDCdqauyn0bwGz0jAFU0Smcdb7ANFmVaKbLXO0ZszwnQoqLwWYGsGTfth7zaPhB+1w5HaKnTPMJrG5tR4LCefTNsl7KGpCveZ4DicjFk63ajrXKq7fDmTJfcQQvtZpwFL1vk/s9AAgFarSCXyuE55xOysr3WInDOp+gc8vBeNAKVLTY8NcxyYyMKk4QUaiv2jidWzGoY51QR/mUC8By6W3BMJdSshdhoEjEju+qEU1K2bBZ17re0bAMOhuwd3amxyOGpwQ7qahiuZuNQTpi2WdvGT5m2dEPzMG7GxWNJjx+KgQ0Ve/Jlsq1g9W4zbzm5QYs9MqX8K6JgJXlldhH4eemkDqfZr1al0ihOWcn5vDsXXw3r7ADr2OLKN+zVOk7YHChoDn3i5NlrNl5U6meuBSt8UWDOegCr/SfuLA255PaaQi6ytPSnOxRSLZYQZ0Uzi4E7y7eyzUimUUM1GLVntzzZ0DBngMONQkFDbdVASsIZXGPWEPdWBfrdRsSBJsx5UO+wTeltUYfe/BZVL+08+EhpLdfCSNzakrmrZMkcicfHStwLHarjVnUkm65smPQc3tNg3X7Xqtbrz3CeMu0OVlEKLKz6izMemfrXZXm9iNg2/RhPKLRbliusOtqEiapZbZ4C2kUBW3e/BBbHhi11xLl6+oS+/S7V1vIWygl9JAxv54JA9jb2svPUIkEFJOBp7AxcDYI/VMq1j0N1gsaph/VlcWsF3SAavGOKgEcE6AgUiZrh41bEwHMXMPBYgMy1mTDO9foLvJfqOeCfPTgZsfsmcboHi30On2h7CJipSYJf41kkCwU2tS27c++j1nuoQbqE+nQfWu3LfEV1ob7NLtXfX4AvkYLNKmkg/Ij7EjBtT5bZgSkqB2kY4E6bVWDq8h63LOu8ny27AbI5gba1aFXWATw7zefUtetQttpuLbKk0IJ962NwEp0UR884IL3tcaTncWNVqkwBuXzUjsoA5Cint6chm3TDR3lCk+OyJBIyOTaVny/aPPm4RHRykOEijY4ShocHVSPnpLakoIf18R0pGd0VTbEJWxfyKYgPiRpuUXOKrU5O79nveQlS151/KxgQVSUOAswf7oZdgbo8EZdOVLhrLCiuxdu1Xi5Z50dVekTXcY/lNcBijJbtQylV1gFSCIyhUkGWErAJsAN51alGSXNedqRMFIeXPWlhSxsmpc1S+xKD26s7+CDmXQfnuL+WpjIn/LxYlZ0moCZq514jo+YlPZXNKFUhI792lcAjZq0wuX9BwwE/0bL78TDOrXGQmUE11HSUznjeY3kniQjJQgBurOAsFTAKQ6VG+TzXpexMkPQYx9CQ7TAt3HDQHrRCWZc2SuklAFFMKPj2crh0vznCpdzTotB4Q4S33tP9lySjB8iankHhfOYYtWp0WLclLYtNxynD/u9ulISDsURkDsoKfxkodqv4jakoalFDj0RgxXzwdDq8LL7lR7UGQ9XGIpFlWTJ7NmiyepSY43mex1l7bUvWyxZjH+9SFAI3n8Jxwn0GM8wFNW285I0xVY4lVf7xRbonzz/U8XFp+2jkKmx/ovROnEenHZdtzi1iKIsZhkMNwn9IYWQRcoQz3+TRWdcypydKOb7Y+njmUMAlfeaiz5uC9X8uwcsuRnIYuI+2ldChpNen0h6gwz4rLmEJYVzbTr9WDqstD0TW5+840hATqcBhUeuIE8T8XqjKSWAX3+xSC69muXvAUfjUVVsypMz3e8Jp89ePRkaynW6bm17YZMC2XUU5RXqSFvASIJXstj52/spdS5Y4k0HT9i+60gJr/9zGK5hOiD1iMMFkH7WcO4u/qE+AgY/03chq/zt40Z5GKN8MgkQd2ieNezZtHKOYaQkYoKYbjXPIc3hiWKSaXSjNFNnJJis47qL9wDnZUloRCpAR9ZLNrmkiiGZyzbhpZ1WmkvER45fPqKovkM2j2Dkhmox7h8sdk1SDTAuJku7JI16RbBBlmte/o3jZ8ZxeERos9x+yL8hnlig3wgc1VXORYRpvko0KVNCjCOlFIioZQHpF+6NxEX+pAj3H3yVhDYl64bbF+fVA8Kx+NXiUhlbuiwFbSU5+BQjKrJG2rO2j97246mjBmrRoNj4uUyNQJ2UXKOdjZnNd2G6RarCWbqSWku6XWTYCaZQFoNKrm6Y+BJuLW6aZR0txd7djL69360RVkAxvBODtBW+pt51ySeu9XNX9tHHhRMrcbFDAbN1DFat1cII1Pf9mkbli1wiJr7sISOLxnCJ7qESAtSPr6oEXGdx00WDdlQwSTQQ4gtxVxRM+rXOm4we3o8AUbz3e3NIMp38C4W5o2qUpijOqP8k92+ch89yD4hUEQ3w0IpczXsphJgKMFlp1eM+qlq+tQ8RhmtelgzpZ9lZp45HiftxpYL0tNRSqOf+2wc0ziDp+emMvDR9JnONVO58Lt4Mdrn5RqQUzR3mwQLC/hcnK3PQjXWT/eQ/L2B5dy/6qv7BV+518CQGRpUsHpQn5Kp1kiCsvuU6ZbGSJeyFlpwB1G/vntjGgfyjCWx4nevuooUclI3jB6DEL9bDly7J2MzD4KvtrbFWVeouAKIUY2ApF8danOa/VAOAjsXhniJp8Ny36M5ZbE681rdMj56QE5ffVteJgvlebMFRMt6fW8vFdixMlGWCKKIAvRSFoV7XpX6oN1FVbJ6ilsrXeSWdTg45yvsHAc3LPlegXNhrkW5eQVkvNlqeVTTZ3vcxw688UQdjUyzPFW4w/yPtvwvUL33dPMzBTku2iWG48d0Ne9Mr88MMRL+fU7mmFmpMHixjBxZ2Y9Z3CrsisESV8tY+CcOUCVatZobbDsGihjLriQhKUj6UJhGlBcTXp0viazJB//fvtal3Yauclj1xJiI51GS1IMDjPRDXNGUpu8i/dhQMKnaBznDsvkBMM74Ez20+K5eHFQWCA23Rfc12ni6O+62nLQJ7TqcuSPvDjU457PPL3GTjxZR8Z8QaK2cQxaMjdQFXfqL7hAF8bMvw++lM0yW161QIHyZTIW2rpyqNJXrjZnRyyBxHGWQ8wGF90D1zpD2VHTt8HU2j+cx7hMva2B+9guTKV2bTSzERINVn3rmG/B4N73vUa+wmZEFlnDFra2x6F1e6+VWjQHKwh6qJcEraU+Qah7JrYIkU+ij80v7tykVY549SZIY+m1B2AB1BSIGZKtj7QCWekE0JL2BYSmW2njBRGnjEHabFz7fme1o1XeBDfVz6Rt42/YgzElgPDz8lmbPNLYALuG/jqcYnTmxOmowHfg3OrL+rpQMjLzpHPFiJIL0OojD5EKPR7+7W83Ogve9G9s4y8kJNIVzK/m9N+U+BWYEKy5wvR2b7rA/BXwZR1O7h1gelXQxpaXsPE46T1R0j9jQiMPAnVmqFe0gaMYWxbl9v/6BQaZpImMBwmYQPI6rP1A5rIl7wfyqpOT/lUw/zAXAQQyaeEUig/lb4BvFAHbAk0/egHjEQgw5L+rBZugx2RIeakfA5aGL1ya8Ysdxy9FdGGIvyAIHviAAqIzBAUZjuKXD1ZBJDjAq298Xqb76Eo6u5zM96jzaPSheTAdMqvhw4FgYNlwjsbfKqQwGTlX3ZAwuIoV2Cn3AqBQ077fl41s4DiOxu/ppan3eSveTNYXAx/mmMWOU+Ycug6JQL6nhgOh23iKcR5CtkfkwUTBvnEGj7EaX996WuZF0H6jlOIjjZBaHgbI7NsWvQsnF0R42Rd9b9Ah7BfJUNdWENSjXH1U9F5zIwOvxXgNC0CeSqzIbYToafxyHm1nymPHrv9F/PNMIGAU6daf+J0og/YE+J4QkCYzwYF8qn2eCXlegcSNuZd6USWCs1cDHZcccJ9OscJiE8PjfWbkqnjs+p7aPQY9HCXxmnmBs646smHC1Zq+8XMCrLMHUBxrys/eKDiJkeGhNoy1dHwq4l1lDoOJc4fVTpmJY5652oGf9wB7/XGDtzQuqzA4pEykATfVF13no+e1vbo9nEOzbxncXYmqhtk4ZKNcDkFPtKjFjSBN1LkUTB6EwAJaRySj3qxh97d1EDM2C4jgYY+Y+afGkNGDjfHPrm/Frx9Cyd2SAasaHp7460VkBAe87MPOMr9Lk2CKuZshZVooZZmwcLEgkoO5h66z90/1rdabexbEpIdGSTWeeSbyZE8qNjCIQFEL+edyQWsTGd+vgiyO1JfDP5UgEUqSRpV5sE6C8NXe4K180RMBEkIJcqZuv9UQeVp6H3wzC3GDr81/WlQKYgRR+PT7qEkuq7wj2e5RWymIMXrnzOKI6l6c9yowHk16lphkb++M8xL9+GTdn77D/Nz4IcueqXhc+66RHkImv1+CrrI5klGwn+zDgqL+YexoPSR4JGCyHjSbiFQehFxJoK2FKMyFjI6eI1ZELiYekPwckZddT8zN6Nk9kKxJZv5WyyFDGwxrM8N5ybDfJ3sT3xjNxYu6GMz4tXNhYhfWTUVgvNr2Lqs0rVhpuwVjG0Lr7ODkbpxv5ijLXqWsq0OIIgRwiW3SJrYPzA+FKlzHWrkVY297o5xROjzqwSslFi6ns96UAyNcPV/Scb5Y6POyRMI2xzVdgaSLtX70jBUyPq0lcM7gaWK8gXAKoFlYL0/6byWHCFvnOOhBZhfrfE+ESpHpkGpTaH62COs97chnHdzs3SpjVUlp7NDcCjTEjZBILesCLn+iZ5qWCg41THjpjrN4s+qHNGm6ZJjf0ynOAwXaLfZDVmqZHEHdgCcGOgSZuEJyoqe4P1t1+G+xTh78sYorvIgscmrtg77XG4zzLRpiL4oiASafP6UfcM3xVBzqP0kQXeF6HQQdoX+hOeC9I0Ehq4zj0x/BkymIUDrQy2frZVBe+pkoKow15So6cwhczNCzMwg/o2uBr/R8iO4eTGotuAAAEXRArslgJiSfGJmrgd7h2Ryrn/SLN5xC0gCr7mpqFp/ICyOyjkLcj5hcYdYhP0tdlNCniB6rV+YhXUa/rfL/KQZRaJM+/F9WmuVXV1xdEeu6id0QpCD5hsQqE9GA753dovY1M9Ekp5fEzEsJNLQ+vytCGFESZcsSfRtBI358ALQZssH40kQIRku8YSyP75sDRyyT+18ELRnqGSrqOVPt7gk+CLRkdEuj+WrPLh5rt7DMokdC2SbMQ/A6zHUlG3hxzYwxmynq9eInaDnhCaF6sEmwAAAiMADE0DtyAnsFaSI2GswstW2TJQI4ohNOuJh4ENZpK4YFgT0CIp4T645SErFUsrHhWJf45MkxUXZsuWxBg9M5b5Ki2pPvLvZPbbDqPJ0orUOQUMB6lqZdhD08NhTV26k41sE9W2tLJTP29JX7NSkbBxFw24CQZ/LQD8g2UAGjeld/En58FvI6g4V6wJbepBbZ04JPeXjJyF9DxDTFAC6WGKzMfcv6K/D2DgPQFIy8dXMfln7iRHbhlKqUxsFaIbkP+sf9YNCulplHqdAaUBR4QsbZRW9PNOWGPmh4LvPqAH/YnfBgR9zY2REerf3N0u7KYJZIpSGU4yb7Uc+HEPWMRg4olKDwlDIetFqNyrsvpfRP3MDTWs3RwblA9MYPRoIFJGaXIob9rjEtkXQUUE0H5BDYSdmi/3zx/jRcxrESmKiRpDKkEAZHCRLqujpSmDwvOTRVY/GjQqWnXBo7gfxoyOJaOlYzVAxie4YqvtE/5Q1j8I2JLwfAtByxPhL8aOA+uwB05jSIZXDS1qxrxaupulxJtENGVHfoDTRrpcmXcOwIdc4ZJovM8fXvK9CZjkTUpxz9hqaCZqanHj8cjhoSjsUsAt73bnWd842Y0wMbpmitvD+MYJSUXRaS2zQbeh+dOaXMAAEwzQmEgBFRfFqGj1ZCD+joHrLNGWCawhwGCtv4TtZelNCYAnmVq62Y62YB5Q9aJajGo6Z8SkfcadTbbYDu4Fm1XOSoYow5z6wCGO7Bp1YfxFmOxgowiur2vtkpeSoS+fptWyWzcNiZZ0zJV+eoRdhpd1wLyOKJDjSELgRf8Cg9irgiSO1l6JBg1vdjXNLV6IeYF60BMRGSMQWtxrt2+IP4K3pp47ZROyJeigUR/ewF2SbcOzIcrnVOextytA0s6ANFzAUytEHIKW1cpJ6Shc4/FVRkK0u4A9HhAU0tNBjvKO3JXVFjMI2m2nmr00u8uJAPNXq3dsLrvaXFofv7+YtlHAAR+7Ms1zVaYbohootb91gpMOuhF9ClyXvTFOUp80uShQc+6x4dtaLj+0ASqBsiDlojdP8ccZtMUIZFNx5F9N3HdYS8hCG3fZc6pqDXlk8qquZnX1/zuZ3Q7UIqSfrO90nM+4LPasJOZeJUs0kcYFKgcH+3YA1zeCwmUpyrnGzIcHiNyhXSYjfaZrCL5/JOH0++ixs8UnmupN67c6ADlN60LSt+FNpzvXwi7nPcRTLAm8GAsXlGFXoTD0auWV5cbVG4v3iDKXc41TTE4CvU9IfeTFci//IyZLvKKlCci74WHbWPqhf2sKJ+BMVKDk9sdsEedRrdoqXliurXur/fzpihr+5zHAg7FRSQz160WY2jSeR5caf8EBo6FkYRFwKVReBhIUKG67G5oU+9RHiwfarJKQ54sE2CibdaLLNRUXq48xGqRxikPkn6rwzwcqLgJ6Lf4a069liFJUBRlpqzSK1lYb1+h7jLV9XyYrh+QuB3M86RkQ7NIV32W1f1tm1gOJ3aI+2AxYICQp+yabflYVZjpPLfBqd7N0gIWHoU+pkCLEOv1TpuU8rfycpUeH9UvugMVdfsANWPDjC+gUS2VGgHqTmyqjROmeXOGC0MlIo0ps50+4fkpHwXjbxtJaTGqUCi4EmWIQqT0GvO6mvID6KJM2nIIdk/LfYSKrkaWywQs38pKZ9FF96SIiUS4ZRFaaq5u2wyoQ3193T1XM8mO/Ni8Kf2WBZwdRkkPmfLvWv08da3vl95cKSt9BlS3LGBcw5Bn1jn97f58ASviCeWCW83aGahwQsN9EMvB6bK0YRAUdBDBO+nCtLCKAamzZ1FZiYa6QbdfdYy0Vu7/4BJPraJhiUPicy6zEB0QgADnDOqjnxL4MjvgbVsUUAo4INdc3YBtrlxPiUnOVmAtaUJjKlAmBkssnYdh/bGiDnZPUTbm0AjqLVJy0mVHWfP4ghp0cCUBLCGD81QQNWAhgB2ZbDUxCbHKX+Y13QXxOb9mjLdK2EYZP6bHw57JVChyrGsX6QoWgC79PiURWlc1ty4r4n9L9KYSBRefU+oH8+fILdwfebHwhQY1rlgG0b4VVc2d/9w4kK4UtQCEd1jt5voasbJbm1hx7IC7ouwGoBsIeU4ErvqkrlJtjEBgDN/mEC/LyaJrYXGGh62KKLrP2duaXIDj6Bq4fFRBBfoX2VbzliYNQFt8Cun208RN7d176dMr7qwsqDOJnqgOr55HDRdOznfKKh/xyKlRM70UwgfKUPgsqhcKQAcyWuwUg/PC9RC9rECYuMAAnup6d7Mfjwg+SdM3zZZMSh3R6LgH0UkXzFTQKUOB2nYzuuef7mr+mCreh395N/dsx23YWlNqSqXEMNRgv00a8CVSffGL9OWbtAlh0c9f558hTu+ALACsIXMjvMOedx94Rd5TaZgRIQLIl1ZRZgOS8hXObAws0aVtC/+BzoFp8NZXP0jvDzLqG2hdcKK6mGdxLAJxuW45CD7mYfwk5QhrKU+c6eJN9d6kZeqsGAeB0B/K/rwK0PCrwIBO9UF2kCOkMsMmj3Z/uAdhppZ562lNrgc8bz/zbmArzLirMIvWQz3MPMFdGkwPxoGFnOXtuvcsE/jL8syCpNpYIS3qrcwmuDh47v1L8V/W3nz5sghWQ0doXxzHXd/AtvJdqMNbuujCdV+Kpgd91jQ4XpvtQE1mbFzeGVzrxX/qFiGek9P9xBQ25N44m0tS9VvzhGxnwf1ARBHVlK1IfYBT414qNMZYQlRI5BhBqjl6UmfyjKd4QOP1LuJmWQx6BFJuyXc0YY3FckdFTJ3F0zvN98Iq1k5ijEmMyNdReEwf/EU20ztGWk9a6kjEC9gDM8CMEhlVLhm7Z0WaCavu9ZeXtOxttf8nmF3PjcwJeybLShG5BDCBvBH4haiW50eZY+Ipcz+34Zoc5jQy9oNStELrp5g4wMJjhDj8XEr3x9n5fNZmgZD5zMVNhnt6LPoS4sVyKO5a/++4a6tE5A7UAULYbHwT9cjFvtuLWU94I5LQ8sqF29KzTlsVQv/H/otsNsCze3layI85kTUq1NkMot4/GZsRdWwWC5V/iheKtExdHe2j2AVsde43G6/0NreT9F7ung6isI6Qo4THxtmWUuhnDpSPPE9tPLG0DZGg5a65okiz7W+O18Ft3APkEhJyQOtfUpTTnLhXtrpVxaK2BCGlAnFEB+j0gy4Bl0l5jMmittAMLL+R58DGRyuv3fif4FQksMHbbYsJwtwtgwibltmTzCJFOLKf8P+dALiV06iFz7oCo1/GIs2jmvRt7NcddSI3EmL+6hhE/oHRGRROx3fJpwh+URqUuRCeq3fv+mRZw/gUFf+/DXFkICbRZ2w6QVzh0poK6SG/H0HrBtzh+cCBVBQOfRIbIS6QY29EZvVu1ed0dPVqDFZY5Sygsk/jM2yuaf3fFfCMZsPe+G6RuGSj8okKGTH7/b/LBgwVfOznANq4UNO23XJHNOVgKj4U4D7nrdSP7M+Bthe0pQ9di7tUI+1BbcMQm731Gl7jFnlaJh8fvNrGJ5sUbnMOyOScT7vfQ7V5uvIVZCcKulRMBzWaKXIVcQqq35Y8tEZklNvV7SA8919cIMVVOHk4uCeUluJYPMYYEAYSOIfFfZ6/r3yiJFIBdncVJwzslqnIhuvJ11Ebk+/Q+Y4He2HS2zzhn8JkHN/ZroIAF9pT8E+IjNTFDCV6DkBsZnuJirCv5djoiSfKZHT1BHhYxCHyVbR9OfEw5HBE8gSaCEpRrT2tHjcnxS5NX8RdtE8zgacN3nEkK6aUkMVBCtB4CNaqxgeJMACb9ol+yaW9werNTDY6fwsbtNkfPKrLOLBhOMYfEpIuu0r19tgHF1eoltNTQKVKemX+HOxjS7iWmMHjQ4W7nL4LDsq4kbEx6g88UkfM0vAUe/kirsbDyVj1ddyyzOcAe1OHoAZjXB90V8yF2kqqa8UV7gH4qcBFHsTjY6rm47t2SMtjv7MVe1VsRK909+EwkGKjlqbguex7a2QuJnq3FIMSdbe4F3XJSU9ym1bIlOx1bjObl3snVTWxRKIxPNlbxg2QpsvrfrPyDozpGi4VDOG8lkxUMSliSAEVyjFzVN8v2RJctqR+Kom+2HKq0KgndakXdwp9ZWkJuCDpzHaxdpk1fmnpn3BFiLw2Q7jS2gXInxObfzrfO03F0Xw+0p9weUh6bkx5piqb+ES3KNYVN9OzRbJH9LTR+KfPuo9TeX9CrscKLqXz2IAgm7wMbY6pJnTpHzCXBADTUzD+6k2EJnkIwQvoHNorOuz5Yp94Kku8Y/acCVQmnuppCI6pgjd24VwO8o+7hITrrkoe7HNPD1lqLMsbt8bjcg4ndSREyYQu1JcMt5Z4L07EVtS+hXqljbvv71BBBfsAUtJqerXJ33R5Y3jvUOgMhspWlQ/BEE9ipH2zBP16uUhRKQCTqNXV5vi2CIb316/zxYZcTGN2JauTIfdkpEsCixN8SOfUNdaT0S/JbyzmE3NM2vD/7bRbcXXgFZxT1vuoO+ULSAKjj/KacbSKSCPZoIz+UzVg03nPXyM/XhrDdtgM7IhbW7q9U+9sl29bHXaePu92DNNdTCjwuJdRqm6r5wIVokzz8wkkuxDgr1bSh9DD2PLYkvVBSUSaznv/Uo1q0xh1S/WY20mo7eRCpykvl0z5nAh10F7/LRp4uDY5LDTumvV15r9KzmfoMJ451+Yig6bk4BbUISerTVMct4ehVbeXWAQJurk0GlliuSRfczVsQhrE/aba1cSz9f0qnXOaWjsqs5FR7Y0+LH85kns7Vi0DBJdyOtgOkAVwWJEKOvXkEO2KtBnG7EpLmyNkFtwPZ6BdAKTdTzxM1Ud9GliozXBhQJNH03hToOTSNW7voSVtE48GS4vcSYgtKVOzgBAqPIHLfZQUiXkWueoaaEJxRFFhyCBrc3X7Qw6vmxRIGvOrF6PcVYQqcQU+izLt/q+SHGIw1bMY9IjEjGnbbJCPMJ+EHurw6iFGNuj3m2uhbdB92kO3BKtE7TsjHbNNchSU26/bZOBTdKi1uem+w8d6VxY2pqNIZUyUxzcPDvHjpvdP1fqSN96RzssamqNHv9xc21DhnkSmIurYfGEJrRTxQMZPunXJiWjbCiiDA5TORTPxd2gAKieUVL5InSD/ipK6g1vzohnBfP15m1Pg6DHM/ejikbyYxjmpd/WLGa9wzhuom2N5uEM+0LcD1SxEvrKPpSCSG9LekQuo3czZHBf0o2o0BDVNZeVz/SDHtX6rmzloIyEK16n8IQvaDbuot3kiknposN5OJbK6LQHuqleA1hVu58WkSPLnMc55OA6kd6//NRV/vs7YTTsN5sN5ieUVvc/rW+FMgnZMqg78gj8Q6iINs/Yd3vFJ7Ppg1V75IsLwJFK/v10Q5///ylScJLYJr8i3BBhbFxIK/2IBGIsQA/AfmW9AQq1BC/dz+gLpDoUdJDXrAIRwnuL78ZHUw3EqOmzEnLX7bLISBEMuUFqBkHXcGuTdraKHLjY9yIvL45tpEbseJiFOWwOXRzPla4im/xPxHI0NGQOsDfryH0j3Jvl9x6Qsu6Rmrujd9S5IHtSw9ucArppyvnQRpy/5FJkPS+sXD3WcqBNtlV+lKKJ21H9PerCYUOS7QkgrdzaPmM0vRL4qsC3YT6wihI/e/Kaqbqik6jxrCqV2kUWcVh6xrj0HaS5rWa65Z05ytsDOOuW+pr9GuCz0CcVR/+xvnjVeiD3o1YBWS8Ro7g4dapSYv5MqUDW99PLDn7M+frRnnncNAzYlUShzi2UTEqya89e4152wFdN6c5jZbf4JDOw/b2+HH02RzAJ04b3pE46bSU6wo9Jbtpki014vnNgEsvUUEkGq08vXxZxHvvZ2Hn0qc+11shPJXFzGom1SJcyaefuZ1owT+q05MPwU2jfeTAb7kBDCrzwlad/PN7ASTRYepkGqvtiPVzKNjG2vbLznYFR3xduHibsnfjQvrF7MCUS5li0W8tVnBE+EH8M7EhHxCeneOFLEcQnZzsGpKTQUdzJb9KZY0TjkcnQOVz/d8+A3GP5oEtChTXanBFoT4gud02xhFTWT+c8Bhnp8Zd36zJ8FgLPUvvHuMytDGeymlbj+0Kx7nukU9WeEvPpJrGPwfTqdpxTct8Xh312YleE4pYKSflc76fR05CyuctSHDvkry7frqphc/J6oFSd6PfCmyWpMycn4GqEFECRkCzmJR9kkLXRm6GBc9ZDq5BU2C6Xm7D/Dzs1LlA6zJ/xVK8tb+ORoyjOSZzyKxgSapxkroP+pfjThreQavlb9pfCFPWEVtKUu4VVUN2twKcLa853KiSDIABOLsy57angLwY/kCni4xC1PXLB2J5JpMF0GqAuyYkdMRpV6jTlhNBWaFoE7KVs+XwM/+/tLaXRpvNBuYvb8OaZ87Cql+p5jQJT0++1ZBBAC0br1OHddRLaA4ddxMCzHow+8rMpzdFd/rHz1TD9C75Kx1oR27QEcDvEhIW7zqS+ecHItyQzBVG15zb7mT+1ag1lrNgQCzI+hFZWIioBaFi+tH9jycWnklM+Eb0PK3s4Vot29zu3ixtu5wUsj6XsEaRsYc9i9ATwmq5CJ9MMvuoiM2Oa5w/r0kotZ4uJp7YX5+6mTGvWzGSTf+Xw5OHaj877ni0cCNO/J/RDE3wPhQLqDTLYC4y+uJHlpXzIJSQqK8RAQdgZR/SebH664J7gdl2RbiHDexR9xrxrDzXs2x+sDrOH9VAYAxtmENOsmyM2O1nMLgdUQikr0RoS49inEwKraxXqA63ihL92e7c+ySoTT44nG8fV9cf08Z0k5O8+qGENLEA1mYzilnfRVfGarNOkeMHYZH7bS1UvJRshIZjUtnpP00cDi7s60pER1HS3OwDsReDe4BtiBsOvrB6iaX5sUv96VHfOUpEhqHEkt7IIzvCj5mr+EFOtrDZrg5I7PNTZEALEu2d+0hzGWJufkH+wALf6lla7/W5pXHj5rA3OmeTPqazwbcjvnlf64P50h/6cxujTfLLJVV8etv74rbIXpS0ixyQU0wAO1DNtKqRw4dB9v8w2X2FWjU6OenklLojGL7gkSGfxo1XD94XCDHujlp7H8EGm8jWQfTh6pvd+MW1AtsQHPwtunbApjmYQ0d9w+KRu0lFCLfYEdjb1YimG8M8BGv9uCsRJEWORGYl31IUhx2l1YCQQBNopmNC9u7mu88LJ35Bv8e3Kwiy8ltjEKsgK9mLDiw6OVWEcIfOn3+X67/pA2drOncW+rkaEHcQpU2bKlwlsYXQZBcjUSUlDl+LkAyGkoFmNowLZES2hz8lg7ZgIyRcJMYdzoKQ8Po8vweT3YDOJmxJRZ3G/n4uzhql/pX30GFt4064Mz0JdTPvvJLxN5zoXDZFJkLxMmj8XekN5BSzWrij13Jsn9AMEZLVvFGfOrHXaMzK968y22w0YQ5Rt9yvXbFc44x8y14k7KBcWLcwj494yTYdE6BWllUXYTgYF+4DUdAOhETr6I6XzBwUdypNB0Xeoed6pQxyxiglRzRz39kqf3+EUEqoHOHQZKG4E1sOSdRm4lwAPzgTWQpXQz6EQAAAd+XpoOcFWuvgJfCsk7QAIQMEB6tbWzl6VleKi5nSh8pN7Zku6yGd22msdiF+P72UVzWIbwMiLgQaKqRSlCz36nqZxOhW8ykrtWZjPk3G1iP13vHQIe4X1Zh6R72qp2h4UTffVnSN+NX5mjUAbtV477+VpyRBSisnsNxIAh98r8Se87vVj+ZTVjrZOySumq47uWcgvuz36M/C/QgWQ1YbTJfNj4WAbns9Sv6YVi6VeI/qSl/YFFQWWDbGFpm0ntBSTmYBr4LuyHimEQ/YCE6HmxOSpBHEsL6iz1R0Mz98Rpn02Xz8XnaOfMaXtxa4Q6YoloeT7kEuq+mvG5nposN6fR9OJjxmeKSxnWybXRDirnCmlNhxB+gCpbenVun2lMHZmsxFD6CmJMEn2SN1C4CNkzH8BE0lyqEkYixwggi7xiS0eF78kLT0v0TfPvDQUh9zA3PIOaVaAGhK+LbVw1pkxN34DgKIO953FPFy/P8tWkPwfB+3Z19E8abj+4O+SFpeszznS3sdZm798lI6A3QkCJ8hZRzq4seTHHESi+hdtxIVN8ND+ja/tsytPbWkeWod1A2vdxEUmAAlEpDLMJVvEVicvaD1l57FrQ1mThfE34Z3rmzjysuW08Qg3Zo16AZW40EmwlSjcQ3isxrlZdbQcgXC49b7tbSpsC4VHPnJMxIYVFJe8V3l7IvXfsIEG2Vv9ir0ol8CBD0GzL5Q7XZ0eoQ0ApWFnWZxWiWMf5B7doRMARp7cSVGyEyxWlgrfoRYN+WUTHYuCf/9vGKOQSdt3VCpiz64f+T6swq0yr03s420qN7BQFYtSfqtN33tximOHqgzo39ohHL/8NT47kKfmf/nbYyR6lozGb0beB+xk0gGO2i18nZgjP8YVWBYKKrG7tY3NzooGaE/vKYPu1s6OMMWqEK5x7FOwVq6HuIV6XxOW4VK3X9PfKGwGIBboPH20QCz3HopPxPKwqoAxeQ8st6IUll8W3MBupS5sT8s17BBZOAq70kNSICxPmdjZeD6WYS2HAfabXrApdlBMcUuSslB5vEfSBt2wIMNxc0jxxYIoOOobNtF+PvIDDx0hH7ejBuP1ifyZAmza3IjoX+bx56WF7878Q5KoegESUstNHhLlsK4rPtRNJQcuOvJB3R7rxz6dvZ88ukbL9+Pz15/gXnjU90/fLTRyvzG0fIYybg9iq1kbM+XQLAHI8tDNXqZtQAta3oECpJW2wtg/JPpm5ZfJ3R+kqT0Cv379UVOUtajWuZH7++6zlhSrOzjsz6EoYxQGADLfJuMhuqSswHVrxTxweszmq1CUYptDF1I++UN5ndZwmT+AaweJnlpKwQuoTL5LQwkWp3+Mkxu84en9+TRqeCjb6eBlncSF/aQiGfQPZovILph7O8QOYES0wTAXYFxQSxTYWBv+VlGtL8y2vSDwb+y60F8urA8DdW9qrcQB5gCFRKuw1Zmau7M6jw/GA+vqL2wB01KxkXRFxVrHyJXTk9N/RBg3jcs/H/ggUKWtuQe0AS9BQypurWhQDi7yMw5ZnfoOOniDGhdY33hNq7iYl3D20pSDRRN2BnRGzSibcog8ZmxAe+ylVrAFMK5COphK9yvxaSnLGbxpsieH07c0INw3WvDcCGJJIeur/GZp1ZLPOTJyivjrnkUScB0MEM7dwhc4pxs8sm0l1bODPYdCAK/5QFDan5By8p1kOIAlP+SCpSCXGXOORPfyf68VBWNq6I/rM6noWdGseTXZKsvKG1j7eXaEMyJ3hhCHR3Y9N5+J5ItPyoqrJrIRlcF8llS778SpSIF35CZcX/F8Ar4NNgZmPHVgNJjWYSvJ5semmjbDsXF6j9MvNyB+bHpjO7abSOp/S3tMDdzNQteEv26snANqQKQNE8rPe1FIH/FUOAP292F6Et8BP0fMLIxcJBZM8O4IsuoL27o3lUEXHdA00XE2ctPihlw+uRUjQszvjLRlijL0JjBILBG/pVIbCya7wQwwHDvmxeJo3EZwD0kW4uLEOoCezCLDRwTtw1Iqp0FNOSyjjkT0Z7eKk4cx3sGTKPXxe2VnmJk72DiVfl+v6mgRjy8BYTALcSBAAA=">
+      </div>
+      <div class="redline"><span>DISCIPLINE • FOCUS • CONSISTENCY • SUCCESS</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pillars">
+  <div class="container">
+    <div class="section-head">
+      <div><div class="kicker">01 — 03</div><h2>THE SYSTEM</h2></div>
+      <p>Three connected pillars designed to turn intention into a repeatable daily system.</p>
+    </div>
+    <div class="grid3">
+      <article class="card">
+        <div class="card-number">01</div><h3>HABIT TRACKER 🔥</h3>
+        <p data-i18n="habitDesc">Track your daily habits, monitor consistency, and see your progress.</p>
+        <span class="mini">AVAILABLE NOW</span>
+        <br><a class="btn" href="#store" data-i18n="openHabit">ORDER NOW →</a>
+      </article>
+      <article class="card" id="academy">
+        <div class="card-number">02</div><h3>ACADEMY 🔒</h3>
+        <p data-i18n="academyDesc">Practical step-by-step tutorials for using your FOCUS 2026 system.</p>
+        <span class="mini" data-i18n="academyLocked">🔒 PREMIUM ACCESS</span>
+        <p style="min-height:auto" data-i18n="unlock">Full Academy access is unlocked after a confirmed purchase.</p>
+      </article>
+      <article class="card">
+        <div class="card-number">03</div><h3>DIAGNOSTIC 📖</h3>
+        <p data-i18n="diagnosticDesc">Understand your profile, review your report, and identify your strengths and growth areas.</p>
+        <span class="mini">PERSONAL REPORT</span>
+        <br><a class="btn ghost" href="#diagnostic" data-i18n="diagnostic">VIEW DIAGNOSTIC →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section store" id="store">
+  <div class="container">
+    <div class="section-head">
+      <div><div class="kicker" data-i18n="storeKicker">BUILD YOUR SYSTEM</div><h2 data-i18n="storeTitle">FOCUS STORE</h2></div>
+      <p>🔥 Premium and VIP tiers with one-time discount codes. Select a tier, apply a valid code, then send the order through WhatsApp.</p>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+    <div class="coupon-box">
+      <strong>🎟️ <span data-i18n="coupon">DISCOUNT COUPON</span></strong>
+      <div class="coupon-row">
+        <input id="couponInput" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="couponPlaceholder" placeholder="Enter your one-time code">
+        <button id="applyCoupon" type="button" data-i18n="apply">APPLY</button>
+        <button id="clearCoupon" type="button" style="background:transparent;color:#fff;border-color:#444" data-i18n="clear">CLEAR</button>
+      </div>
+      <div id="couponStatus" class="coupon-status"></div>
+      <div class="checkout-summary">
+        <div>
+          <div class="discount-line" id="discountLine"></div>
+          <div><span data-i18n="total">Total</span>: <span class="total"><strong id="totalPrice">$5.00</strong></span></div>
+        </div>
+        <button class="btn" id="checkoutBtn" type="button" data-i18n="checkout">CHECKOUT WITH WHATSAPP →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section diagnostic" id="diagnostic">
+  <div class="container">
+    <div class="section-head">
+      <div><div class="kicker" data-i18n="reportKicker">THE BOOK 📖</div><h2 data-i18n="reportTitle">FOCUS 2026 PROFILES REPORT</h2></div>
+      <p data-i18n="reportText">Generate your personalized diagnostic presentation and open the report for your selected language.</p>
+    </div>
+    <div class="report-grid">
+      <div class="book">
+        <div class="book-inner">
+          <small>FOCUS 2026</small>
+          <h3>PROFILES<br>REPORT</h3>
+          <p>PERSONAL DEVELOPMENT • DIAGNOSTIC SYSTEM</p>
+        </div>
+      </div>
+      <div class="form-panel">
+        <div class="form-grid">
+          <div class="field">
+            <label for="fullName" data-i18n="fullName">FULL NAME</label>
+            <input id="fullName" type="text" placeholder="Your full name" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="level" data-i18n="level">LEVEL</label>
+            <select id="level">
+              <option value="Beginner" data-i18n="beginner">Beginner</option>
+              <option value="Pro" data-i18n="pro">Pro</option>
+              <option value="Entrepreneur" data-i18n="entrepreneur">Entrepreneur</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn" id="viewReport" type="button" data-i18n="view">VIEW REPORT</button>
+          <button class="btn ghost" id="downloadReport" type="button" data-i18n="download">DOWNLOAD PDF ↓</button>
+        </div>
+        <p id="reportNote" style="color:#7f8794;font-size:11px;margin-top:16px"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="banner" id="about">
+  <div class="container banner-grid">
+    <div><h2 data-i18n="bannerTitle">YOUR FUTURE IS BUILT <span>TODAY.</span></h2></div>
+    <div>
+      <p data-i18n="bannerText">Stop waiting for motivation. Build the system. Follow the process. Stay consistent.</p>
+      <a class="btn" href="#store" data-i18n="bannerBtn">START FOCUS 2026 →</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo">FOCUS <span>2026</span></div>
+        <p data-i18n="footerTag">MASTER YOUR DAY. BUILD YOUR FUTURE.</p>
+      </div>
+      <div>
+        <div class="footer-title" data-i18n="quick">QUICK LINKS</div>
+        <a href="#home" data-i18n="navHome">Home</a><a href="#pillars" data-i18n="navHabit">Habit Tracker</a><a href="#academy" data-i18n="navAcademy">Academy</a><a href="#diagnostic" data-i18n="navDiagnostic">Diagnostic</a><a href="#about" data-i18n="navAbout">About</a>
+      </div>
+      <div>
+        <div class="footer-title" data-i18n="legal">LEGAL</div>
+        <a href="#" onclick="showLegal('privacy');return false" data-i18n="privacy">Privacy Policy</a>
+        <a href="#" onclick="showLegal('terms');return false" data-i18n="terms">Terms of Service</a>
+        <a href="#" onclick="showLegal('cookies');return false" data-i18n="cookies">Cookies Policy</a>
+      </div>
+      <div>
+        <div class="footer-title" data-i18n="connect">CONNECT</div>
+        <div class="socials">
+          <a href="https://instagram.com/nasserddine_chaguer" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">▶</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <span data-i18n="rights">© 2026 FOCUS 2026. All rights reserved.</span>
+      <span>AR &nbsp;|&nbsp; EN &nbsp;|&nbsp; FR &nbsp;|&nbsp; ES</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/*
+  FOCUS 2026 — single-file application
+  ------------------------------------
+  Coupon rules:
+    Premium = 1.99% off
+    VIP     = 2.99% off
+  There are 50 codes per product/tier.
+  A code is marked as used in localStorage after a successful checkout click.
+  IMPORTANT: localStorage is browser-level protection only. For true global
+  one-time redemption across all customers/devices, validate the coupon
+  server-side before accepting payment.
+*/
+
+const FOCUS_DATA = {
+  whatsapp: "212717615984",
+  pdf: {"ar": "https://pxgqgtttyungxlfzjzvt.supabase.co/storage/v1/object/public/focus2026/FOCUS_Profiles_Arabic.pdf", "en": "https://pxgqgtttyungxlfzjzvt.supabase.co/storage/v1/object/public/focus2026/FOCUS_Profiles_English.pdf", "fr": "https://pxgqgtttyungxlfzjzvt.supabase.co/storage/v1/object/public/focus2026/FOCUS_Profiles_French.pdf", "es": "https://pxgqgtttyungxlfzjzvt.supabase.co/storage/v1/object/public/focus2026/FOCUS_Profiles_Spanish.pdf"},
+  products: {
+    habit: {
+      name: {en:"Habit Tracker",ar:"متتبع العادات",fr:"Habit Tracker",es:"Habit Tracker"},
+      status: {en:"AVAILABLE NOW",ar:"متوفر الآن",fr:"DISPONIBLE",es:"DISPONIBLE"},
+      tiers: {
+        normal: {label:"Normal", price:5.00, discount:0},
+        premium: {label:"Premium", price:9.00, discount:1.99, codeGroup:"habitPremium"},
+        vip: {label:"VIP", price:15.00, discount:2.99, codeGroup:"habitVip"}
+      }
+    },
+    task: {
+      name: {en:"Task Tracker",ar:"متتبع المهام",fr:"Task Tracker",es:"Task Tracker"},
+      status: {en:"PRE-ORDER",ar:"طلب مسبق",fr:"PRÉCOMMANDE",es:"PREVENTE"},
+      tiers: {
+        normal: {label:"Normal", price:7.00, discount:0},
+        premium: {label:"Premium", price:12.00, discount:1.99, codeGroup:"taskPremium"},
+        vip: {label:"VIP", price:20.00, discount:2.99, codeGroup:"taskVip"}
+      }
+    },
+    financial: {
+      name: {en:"Financial Tracker",ar:"المتتبع المالي",fr:"Financial Tracker",es:"Financial Tracker"},
+      status: {en:"PRE-ORDER",ar:"طلب مسبق",fr:"PRÉCOMMANDE",es:"PREVENTA"},
+      tiers: {
+        normal: {label:"Normal", price:7.00, discount:0},
+        premium: {label:"Premium", price:12.00, discount:1.99, codeGroup:"financialPremium"},
+        vip: {label:"VIP", price:20.00, discount:2.99, codeGroup:"financialVip"}
+      }
+    }
+  },
+  couponCodes: {"habitPremium":["HTP_WELBWPE9JSFL","HTP_9KAKLLK9CS92","HTP_4NPTDK3CG4HG","HTP_426J5RLVZS59","HTP_3EV4RV3WN5DT","HTP_47QRY4YCW3FG","HTP_XP6HUBL3EWTK","HTP_TEA38BHUBKSH","HTP_6TWRM4C2SKXU","HTP_QVUDDK5SGABE","HTP_V4DWR7TVW4UR","HTP_4CHVJTK6SAXF","HTP_D3D74234PFTC","HTP_UWKB6DFC7PWE","HTP_FBGVRJCHTPVJ","HTP_W4QR4HKD8K7R","HTP_MKCFTJGWW2T8","HTP_8MBLEK7TGQXL","HTP_PLGMHB3VB95C","HTP_63JUTH8E48UG","HTP_3P8PV5RGXPVJ","HTP_BWS2J6K9XR6A","HTP_KW4CWD6AS47X","HTP_XXVZV46DMU6E","HTP_KUZMGH8L6XEC","HTP_DJQ4Q3NRE3FS","HTP_V8FYLZMZA25U","HTP_7MWFEE4R867G","HTP_RC3935WA3KZC","HTP_TYRGSCMVHFQN","HTP_RCMZECHSG8JZ","HTP_4B7GRHSGGNFP","HTP_YARVKPAMBKGB","HTP_WNNM2X65XLVB","HTP_JS7NPPBBRXSM","HTP_275L6HTR5H55","HTP_SHU3A3T8JC8G","HTP_X5BKTB9RVWHV","HTP_PMSKFVTGR6PV","HTP_GXFQQ4A82RFL","HTP_8BQD55ZDTNQX","HTP_YVPLFPVXNH7K","HTP_T8GN6X4NLUYH","HTP_3T8VFXJZ5Y6F","HTP_UZ6KYQBKNVQC","HTP_REXC7SHGT6CC","HTP_Y5ZBBH2LJPUT","HTP_B6ZXE7TDVQQV","HTP_YKNPGPNMMC3J","HTP_LHNEYNQQZQHA"],"habitVip":["HTV_DPCQ9B434P3M","HTV_BRM2XW9ZNKG9","HTV_45GHED3QTZRW","HTV_8T6J27FZ622M","HTV_FL6EA4FWS25P","HTV_89HBPFLNLLQJ","HTV_LQWPXSJHYBF4","HTV_K68NN55U8YLJ","HTV_HJF9CJH76F37","HTV_4M9XRMTEM46L","HTV_KWR6XS979HL2","HTV_VYB95D8QNPBL","HTV_8DBUX32FPF7T","HTV_M64JT44BNR7A","HTV_RDL6CJ5CQ3A8","HTV_83863PEY545P","HTV_7QDR63L64CRD","HTV_JNV6WRAEBYBF","HTV_TYXYSZ22VNQB","HTV_TF2TWA44DHAS","HTV_GARXNSPSQB6Y","HTV_MCVRY24THPZ9","HTV_HF6AZ2RSCS7Y","HTV_WDDTTTCVCDTT","HTV_LMMU2RVYSW7N","HTV_VBM66F9TSATG","HTV_SEX5WA4YNKBJ","HTV_VAXE65696L9Q","HTV_BLEXEN7BWT87","HTV_5F5K8TLUHC4Y","HTV_EP7RV42SF3WL","HTV_J2DC5EQGV6BY","HTV_YA5PD3P37ZS4","HTV_VSB89ZXUFWAB","HTV_X3YNXNKM92BP","HTV_BYXB2ELMHQQ9","HTV_KEGYWHSS638H","HTV_G4SYHJNXKUBG","HTV_68GYDFCJKMLA","HTV_DLRVW2Q7EGQ8","HTV_MKTWG44FS5E9","HTV_EPCHEEDY7GHR","HTV_5ZUUNWMBZ5C9","HTV_AERQXVZWXR7B","HTV_JPBU2RTRLN8X","HTV_5UQUVKKU5THH","HTV_86PZD2CCBRYN","HTV_BWZW372T32AH","HTV_MV4JXQYP8BCC","HTV_XTPNBFQBGSY2"],"taskPremium":["TTP_PYRVBFW5CR7B","TTP_78UXZE8SVQZ5","TTP_45NSFYHZJUSB","TTP_N8RNL9ZD9DT3","TTP_NNPUF7KDDCAJ","TTP_EUZQ54HXFLNL","TTP_A7BLADS6PBWH","TTP_AKWS9N5XMTK4","TTP_LXDKFCWTFJG5","TTP_7FUT9PX8DBNU","TTP_UUJPC77XCAST","TTP_Z5B9S2QUCYXD","TTP_FTD9PPNMK43Y","TTP_5MG5S6S9N7EB","TTP_78AHR3YJYLRS","TTP_AE2B85KPAAMV","TTP_RSASTC4A3SSD","TTP_G8S2AMU6ABY2","TTP_QX5SRA5PBZW8","TTP_EAXCX4JNPDUA","TTP_DGZS5TZMG34V","TTP_5XW2W6N2D3HA","TTP_7V59FTNVQRVM","TTP_V67SVKRATVYP","TTP_CNSAGX2XCJWZ","TTP_3K33AVCQ6JRZ","TTP_VVTN8Y3KAL49","TTP_ASJ462L5GM83","TTP_S2DYD8ZQ8XTH","TTP_NDT87XNQ8WMK","TTP_FEU2K4TUF93D","TTP_TLVCRH2DEX2J","TTP_H64UUFGTK9ZH","TTP_LJ53PSBN95AQ","TTP_VKMKPQZAHYE3","TTP_7K3ZM2329HX2","TTP_YJVXV3N8EHZ7","TTP_XGPH4GSCH4CC","TTP_2LL2GWYNV269","TTP_EG2H2SS4BRPF","TTP_48EMQFHW8KSB","TTP_CC3UXDF6VUB8","TTP_66AR966ZSWHY","TTP_J2N9ZP4WPZ5M","TTP_4J5JJRL2KNAY","TTP_87U9QBB5WJ5J","TTP_JBKM6Y99KG43","TTP_8FXM6D3J7RT3","TTP_FKMSPVAJ7XWU","TTP_6GBFSJMYP6KB"],"taskVip":["TTV_KPJH8AM4X7ND","TTV_25UTK5M755ZH","TTV_7CKFNHN5H4K7","TTV_DPDVYTUAJ9T4","TTV_98WHBEUM9A7M","TTV_L57MALYQQD6E","TTV_UTU5GSGDY3NH","TTV_4QNHD4TVQZME","TTV_XLUUGF3CDSXQ","TTV_5P556XDJRX3X","TTV_64ZH6APAWESR","TTV_J4GJV9AZ6MGH","TTV_6RM4L22D2YRX","TTV_FZL7H77EDFB3","TTV_7JL6DUFHMMY6","TTV_QF7T26RX2T8S","TTV_E9WHGL9KGNF2","TTV_ACPTL63GJLZY","TTV_ST3TR4YJPZCG","TTV_BDE6K35W727C","TTV_CKX5RVM74T62","TTV_GA7BGPFMQ8A6","TTV_HXHAN27LBFA9","TTV_CP3PL3EBXGE4","TTV_WDSQNMPTWMC8","TTV_DLZ24H9WYPE9","TTV_NGMUTXTF3HSK","TTV_64T4KU4UYWCB","TTV_9GXXV4UFTBDU","TTV_8EJQ9T3K6QR4","TTV_YJTTQS5UT6JD","TTV_66CQN3WUP9J7","TTV_5FPXCRC4G9M4","TTV_UYBDYJAAUE8Q","TTV_YN25FMXXAYZ4","TTV_Q2KYSTAFYXL5","TTV_SXMAS4UTXHXE","TTV_XPUA6NVS25RW","TTV_C9PDNDFXMVT2","TTV_8L7G2XBUR6F4","TTV_6TGFG3TWBJCV","TTV_5ZS4KNYZLTEC","TTV_DJW4ZVUG5WLX","TTV_FXY3THQWWRQD","TTV_TEE2PB9VEHB6","TTV_DJU23ADDWPRK","TTV_9GWX2GKWVUFD","TTV_M5EEXUJWRYPY","TTV_KLEWDT3XRDG4","TTV_7KRM5LDCQ4QL"],"financialPremium":["FTP_98MN3PC6D2C3","FTP_6KGDSDMBKPQG","FTP_HTW7RJPJZ4ZQ","FTP_J7H6VHKB4TKU","FTP_2F2JAQ7U6H7M","FTP_XPEYYQ5WX24Q","FTP_WYVG4REEWZFN","FTP_KBE96VMM73WF","FTP_KQCHC6JMSLTK","FTP_658EKZ7QJFWN","FTP_CRQA46EZ99JK","FTP_YMD5LNGADFMV","FTP_2KVLGBHV9YNJ","FTP_ZL8XSY4MWA7Z","FTP_J37J23PHBB5X","FTP_265D5RMHTD7W","FTP_Q5UFNKUZPYS4","FTP_WAABRUAX55QB","FTP_69TXH8PHE4UE","FTP_93EP27TR67JC","FTP_PL2AXHV76WZW","FTP_F5L94AF2WPZN","FTP_NTJMFBU4NNSM","FTP_R5LQEZYMWEQV","FTP_4WHXSU6K695P","FTP_YZKSUF9BPQS5","FTP_85ZBNPF4H7T6","FTP_LD8KREJPR3LJ","FTP_UAXVSKTL5ZTS","FTP_4PDERNLJXJBY","FTP_RQMDAKQHWZQM","FTP_8VTPUSC3PUW9","FTP_MME4Y3DJWMBB","FTP_3CR8HHT6NL9P","FTP_83RFJMTCYQ2A","FTP_J5AT5VZHK2PZ","FTP_M48FGF9WQQZ2","FTP_3W54DX32TV5H","FTP_HCSEUC4QDMJQ","FTP_ZC47YAU3ZMQA","FTP_BFKTB3TZNFBX","FTP_BT74R6DX5VA8","FTP_9S5GEVDR8B2G","FTP_TP23HCFCKGRM","FTP_FHVJGZ2WEAHU","FTP_X7QRAT9CZBWR","FTP_FCDL5N5RJLMF","FTP_SFU3ZJG28UZY","FTP_QY9EVF896VQ3","FTP_K7Z3MUD88JTK"],"financialVip":["FTV_MF4UK85Z8SCY","FTV_SBEA5FQWM6Q5","FTV_HPQQXAGHBK3A","FTV_BSLAQVTWHBYX","FTV_FD29AEJL27EG","FTV_3PWAS64EXRGD","FTV_WUF9U2GQ5VZZ","FTV_FXVCDKJYAJQ2","FTV_4QCV6BNJGW4X","FTV_PWVFNCZCHFCB","FTV_MVSP7PYHT3DY","FTV_SVV8DDGEUMZQ","FTV_4C7KDSZWKB8C","FTV_FM3ENLYZGTDP","FTV_ZPS4PMJH97XH","FTV_4YEZXHPURJ8B","FTV_SXVEWTVYZ5V5","FTV_J38KGJJVXW8L","FTV_BY3WJP9HZMCC","FTV_8DA4Z6TE4BAD","FTV_RRGJEPAXWBFG","FTV_8VD3AJSUCCHA","FTV_XSTNB3LR2UUN","FTV_WW4VLPG3HKHD","FTV_FEDRKBCUHE4D","FTV_EKA7EA6S3G9M","FTV_GXNEYG2FUAP7","FTV_Y5RWS68MXDX7","FTV_6TVTJWU3JB4V","FTV_BCG7VNFCEZZE","FTV_UGDABZ72ANK6","FTV_23HRQGCF45RD","FTV_FJKCZN8FFZ9E","FTV_DVNYNZMGYAHN","FTV_FGN5BVLGJUTE","FTV_XB5B8GSZCHUC","FTV_KDW6MG6GRQ8Y","FTV_3GN37U6YM2E3","FTV_Q9LA4JXU49G4","FTV_W479BPVUKVDG","FTV_LACGC8NXEMRX","FTV_WDHASBHEGXS6","FTV_N4GTG3WUL27N","FTV_4XGXCAB8C2WR","FTV_332HXQWKC6FU","FTV_WZYBXU2WQHVZ","FTV_9TAP4TRHRUVH","FTV_NZHJQX9KYXU2","FTV_HQPM4PH7U3VJ","FTV_RLT3GGWPUEVR"]}
+};
+
+const T = {"en":{"navHome":"HOME","navHabit":"HABIT TRACKER","navAcademy":"ACADEMY","navDiagnostic":"DIAGNOSTIC","navAbout":"ABOUT","startNow":"START NOW →","gateTitle":"WELCOME TO FOCUS 2026","gateText":"Choose your language to enter your personal development system.","enter":"ENTER FOCUS 2026","heroKicker":"FOCUS 2026 • PERSONAL DEVELOPMENT SYSTEM","heroTitle":"MASTER YOUR DAY.","heroTitle2":"BUILD YOUR FUTURE.","heroText":"A disciplined personal development system to track habits, build consistency, learn the process, and create a stronger version of yourself.","journey":"START YOUR JOURNEY →","explore":"EXPLORE THE SYSTEM","days":"DAYS","discipline":"DAILY DISCIPLINE","languages":"LANGUAGES","global":"GLOBAL EXPERIENCE","focus":"FOCUS","precision":"TOTAL COMMITMENT","habitDesc":"Track your daily habits, monitor consistency, and see your progress.","academyDesc":"Practical step-by-step tutorials for using your FOCUS 2026 system.","diagnosticDesc":"Understand your profile, review your report, and identify your strengths and growth areas.","openHabit":"ORDER NOW →","locked":"LOCKED","unlock":"Full Academy access is unlocked after a confirmed purchase.","diagnostic":"VIEW DIAGNOSTIC →","academyTitle":"ACADEMY","academyKicker":"PRACTICAL TUTORIALS","academyLocked":"🔒 PREMIUM ACCESS","academyText":"Tutorial access is reserved for confirmed customers.","reportTitle":"FOCUS 2026 PROFILES REPORT","reportKicker":"THE BOOK 📖","reportText":"Generate your personalized diagnostic presentation and open the report for your selected language.","fullName":"FULL NAME","level":"LEVEL","beginner":"Beginner","pro":"Pro","entrepreneur":"Entrepreneur","view":"VIEW REPORT","download":"DOWNLOAD PDF ↓","storeTitle":"FOCUS STORE","storeKicker":"BUILD YOUR SYSTEM","available":"AVAILABLE NOW","preorder":"PRE-ORDER","premium":"PREMIUM","vip":"VIP","normal":"NORMAL","select":"SELECT","coupon":"DISCOUNT COUPON","couponPlaceholder":"Enter your one-time code","apply":"APPLY","clear":"CLEAR","invalid":"Invalid code for this product/tier.","used":"This code has already been used on this browser.","applied":"Discount applied","discount":"discount","subtotal":"Subtotal","total":"Total","checkout":"CHECKOUT WITH WHATSAPP →","habit":"Habit Tracker","task":"Task Tracker","financial":"Financial Tracker","core":"Core Product","launch":"Coming next","secure":"One-time browser redemption","premiumDesc":"Premium access + bonus resources","vipDesc":"VIP access + priority support","bannerTitle":"YOUR FUTURE IS BUILT TODAY.","bannerText":"Stop waiting for motivation. Build the system. Follow the process. Stay consistent.","bannerBtn":"START FOCUS 2026 →","footerTag":"MASTER YOUR DAY. BUILD YOUR FUTURE.","quick":"QUICK LINKS","legal":"LEGAL","connect":"CONNECT","privacy":"Privacy Policy","terms":"Terms of Service","cookies":"Cookies Policy","rights":"© 2026 FOCUS 2026. All rights reserved.","nameRequired":"Please enter your full name before checkout.","order":"Order"},"ar":{"navHome":"الرئيسية","navHabit":"متتبع العادات","navAcademy":"الأكاديمية","navDiagnostic":"التشخيص","navAbout":"حول","startNow":"ابدأ الآن →","gateTitle":"مرحباً بك في FOCUS 2026","gateText":"اختر لغتك للدخول إلى نظام تطويرك الشخصي.","enter":"الدخول إلى FOCUS 2026","heroKicker":"FOCUS 2026 • نظام تطوير شخصي","heroTitle":"أتقن يومك.","heroTitle2":"ابنِ مستقبلك.","heroText":"نظام متكامل لتطوير الذات يساعدك على تتبع العادات، بناء الاستمرارية، تعلم المنهجية، وصناعة نسخة أقوى من نفسك.","journey":"ابدأ رحلتك →","explore":"اكتشف النظام","days":"يوم","discipline":"انضباط يومي","languages":"لغات","global":"تجربة عالمية","focus":"تركيز","precision":"التزام كامل","habitDesc":"تتبع عاداتك اليومية، راقب الاستمرارية، وشاهد تقدمك.","academyDesc":"دروس عملية خطوة بخطوة لاستعمال نظام FOCUS 2026.","diagnosticDesc":"افهم ملفك، راجع تقريرك، وحدد نقاط قوتك ومجالات التطور.","openHabit":"اطلب الآن →","locked":"مغلق","unlock":"يتم فتح الأكاديمية كاملة بعد تأكيد الطلب.","diagnostic":"شاهد التشخيص →","academyTitle":"الأكاديمية","academyKicker":"دروس عملية","academyLocked":"🔒 وصول مميز","academyText":"الوصول إلى الدروس مخصص للعملاء الذين تم تأكيد طلبهم.","reportTitle":"تقرير ملفات FOCUS 2026","reportKicker":"الكتاب 📖","reportText":"افتح التقرير التشخيصي باللغة التي اخترتها وحدد مستواك للحصول على تجربة مناسبة.","fullName":"الاسم الكامل","level":"المستوى","beginner":"مبتدئ","pro":"محترف","entrepreneur":"رائد أعمال","view":"عرض التقرير","download":"تحميل PDF ↓","storeTitle":"متجر FOCUS","storeKicker":"ابنِ نظامك","available":"متوفر الآن","preorder":"طلب مسبق","premium":"Premium","vip":"VIP","normal":"عادي","select":"اختيار","coupon":"كوبون التخفيض","couponPlaceholder":"أدخل الكود لمرة واحدة","apply":"تطبيق","clear":"مسح","invalid":"الكود غير صالح لهذا المنتج/المستوى.","used":"تم استعمال هذا الكود مسبقاً على هذا المتصفح.","applied":"تم تطبيق التخفيض","discount":"تخفيض","subtotal":"المجموع","total":"الإجمالي","checkout":"إتمام الطلب عبر واتساب →","habit":"متتبع العادات","task":"متتبع المهام","financial":"المتتبع المالي","core":"المنتج الأساسي","launch":"قريباً","secure":"استعمال واحد على المتصفح","premiumDesc":"وصول Premium + موارد إضافية","vipDesc":"وصول VIP + دعم أولوية","bannerTitle":"مستقبلك يُبنى اليوم.","bannerText":"لا تنتظر الحافز. ابنِ النظام. اتبع المنهجية. واصل الاستمرارية.","bannerBtn":"ابدأ FOCUS 2026 →","footerTag":"أتقن يومك. ابنِ مستقبلك.","quick":"روابط سريعة","legal":"قانوني","connect":"تواصل","privacy":"سياسة الخصوصية","terms":"شروط الاستخدام","cookies":"سياسة ملفات الارتباط","rights":"© 2026 FOCUS 2026. جميع الحقوق محفوظة.","nameRequired":"المرجو إدخال الاسم الكامل قبل الطلب.","order":"طلب"},"fr":{"navHome":"ACCUEIL","navHabit":"HABIT TRACKER","navAcademy":"ACADÉMIE","navDiagnostic":"DIAGNOSTIC","navAbout":"À PROPOS","startNow":"COMMENCER →","gateTitle":"BIENVENUE SUR FOCUS 2026","gateText":"Choisissez votre langue pour entrer dans votre système de développement personnel.","enter":"ENTRER DANS FOCUS 2026","heroKicker":"FOCUS 2026 • SYSTÈME DE DÉVELOPPEMENT PERSONNEL","heroTitle":"MAÎTRISEZ VOTRE JOURNÉE.","heroTitle2":"CONSTRUISEZ VOTRE AVENIR.","heroText":"Un système structuré pour suivre vos habitudes, construire la constance, apprendre le processus et devenir une meilleure version de vous-même.","journey":"COMMENCER →","explore":"EXPLORER LE SYSTÈME","days":"JOURS","discipline":"DISCIPLINE QUOTIDIENNE","languages":"LANGUES","global":"EXPÉRIENCE GLOBALE","focus":"FOCUS","precision":"ENGAGEMENT TOTAL","habitDesc":"Suivez vos habitudes quotidiennes, mesurez votre constance et visualisez vos progrès.","academyDesc":"Tutoriels pratiques étape par étape pour utiliser votre système FOCUS 2026.","diagnosticDesc":"Comprenez votre profil, consultez votre rapport et identifiez vos forces et axes d'amélioration.","openHabit":"COMMANDER →","locked":"VERROUILLÉ","unlock":"L'accès complet à l'Académie est débloqué après confirmation de la commande.","diagnostic":"VOIR LE DIAGNOSTIC →","academyTitle":"ACADÉMIE","academyKicker":"TUTORIELS PRATIQUES","academyLocked":"🔒 ACCÈS PREMIUM","academyText":"L'accès aux tutoriels est réservé aux clients confirmés.","reportTitle":"RAPPORT DES PROFILS FOCUS 2026","reportKicker":"LE LIVRE 📖","reportText":"Ouvrez votre rapport de diagnostic dans la langue choisie et sélectionnez votre niveau.","fullName":"NOM COMPLET","level":"NIVEAU","beginner":"Débutant","pro":"Pro","entrepreneur":"Entrepreneur","view":"VOIR LE RAPPORT","download":"TÉLÉCHARGER PDF ↓","storeTitle":"BOUTIQUE FOCUS","storeKicker":"CONSTRUISEZ VOTRE SYSTÈME","available":"DISPONIBLE","preorder":"PRÉCOMMANDE","premium":"PREMIUM","vip":"VIP","normal":"NORMAL","select":"CHOISIR","coupon":"COUPON DE RÉDUCTION","couponPlaceholder":"Entrez votre code unique","apply":"APPLIQUER","clear":"EFFACER","invalid":"Code invalide pour ce produit/niveau.","used":"Ce code a déjà été utilisé sur ce navigateur.","applied":"Réduction appliquée","discount":"réduction","subtotal":"Sous-total","total":"Total","checkout":"COMMANDER VIA WHATSAPP →","habit":"Habit Tracker","task":"Task Tracker","financial":"Financial Tracker","core":"Produit principal","launch":"Bientôt","secure":"Utilisation unique sur ce navigateur","premiumDesc":"Accès Premium + ressources bonus","vipDesc":"Accès VIP + support prioritaire","bannerTitle":"VOTRE AVENIR SE CONSTRUIT AUJOURD'HUI.","bannerText":"N'attendez pas la motivation. Construisez le système. Suivez le processus. Restez constant.","bannerBtn":"DÉMARRER FOCUS 2026 →","footerTag":"MAÎTRISEZ VOTRE JOURNÉE. CONSTRUISEZ VOTRE AVENIR.","quick":"LIENS RAPIDES","legal":"LÉGAL","connect":"CONTACT","privacy":"Politique de confidentialité","terms":"Conditions d'utilisation","cookies":"Politique des cookies","rights":"© 2026 FOCUS 2026. Tous droits réservés.","nameRequired":"Veuillez saisir votre nom complet avant la commande.","order":"Commande"},"es":{"navHome":"INICIO","navHabit":"HABIT TRACKER","navAcademy":"ACADEMIA","navDiagnostic":"DIAGNÓSTICO","navAbout":"SOBRE","startNow":"EMPEZAR →","gateTitle":"BIENVENIDO A FOCUS 2026","gateText":"Elige tu idioma para entrar en tu sistema de desarrollo personal.","enter":"ENTRAR EN FOCUS 2026","heroKicker":"FOCUS 2026 • SISTEMA DE DESARROLLO PERSONAL","heroTitle":"DOMINA TU DÍA.","heroTitle2":"CONSTRUYE TU FUTURO.","heroText":"Un sistema estructurado para seguir tus hábitos, crear constancia, aprender el proceso y convertirte en una versión más fuerte de ti mismo.","journey":"EMPEZAR →","explore":"EXPLORAR EL SISTEMA","days":"DÍAS","discipline":"DISCIPLINA DIARIA","languages":"IDIOMAS","global":"EXPERIENCIA GLOBAL","focus":"ENFOQUE","precision":"COMPROMISO TOTAL","habitDesc":"Registra tus hábitos diarios, controla tu constancia y observa tu progreso.","academyDesc":"Tutoriales prácticos paso a paso para utilizar tu sistema FOCUS 2026.","diagnosticDesc":"Comprende tu perfil, revisa tu informe e identifica fortalezas y áreas de mejora.","openHabit":"PEDIR AHORA →","locked":"BLOQUEADO","unlock":"El acceso completo a la Academia se desbloquea después de confirmar la compra.","diagnostic":"VER DIAGNÓSTICO →","academyTitle":"ACADEMIA","academyKicker":"TUTORIALES PRÁCTICOS","academyLocked":"🔒 ACCESO PREMIUM","academyText":"El acceso a los tutoriales está reservado para clientes confirmados.","reportTitle":"INFORME DE PERFILES FOCUS 2026","reportKicker":"EL LIBRO 📖","reportText":"Abre tu informe de diagnóstico en el idioma seleccionado y elige tu nivel.","fullName":"NOMBRE COMPLETO","level":"NIVEL","beginner":"Principiante","pro":"Pro","entrepreneur":"Emprendedor","view":"VER INFORME","download":"DESCARGAR PDF ↓","storeTitle":"TIENDA FOCUS","storeKicker":"CONSTRUYE TU SISTEMA","available":"DISPONIBLE","preorder":"PREVENTA","premium":"PREMIUM","vip":"VIP","normal":"NORMAL","select":"ELEGIR","coupon":"CUPÓN DE DESCUENTO","couponPlaceholder":"Introduce tu código de un solo uso","apply":"APLICAR","clear":"LIMPIAR","invalid":"Código no válido para este producto/nivel.","used":"Este código ya se ha utilizado en este navegador.","applied":"Descuento aplicado","discount":"descuento","subtotal":"Subtotal","total":"Total","checkout":"PEDIR POR WHATSAPP →","habit":"Habit Tracker","task":"Task Tracker","financial":"Financial Tracker","core":"Producto principal","launch":"Próximamente","secure":"Un solo uso en este navegador","premiumDesc":"Acceso Premium + recursos extra","vipDesc":"Acceso VIP + soporte prioritario","bannerTitle":"TU FUTURO SE CONSTRUYE HOY.","bannerText":"Deja de esperar la motivación. Construye el sistema. Sigue el proceso. Mantén la constancia.","bannerBtn":"EMPEZAR FOCUS 2026 →","footerTag":"DOMINA TU DÍA. CONSTRUYE TU FUTURO.","quick":"ENLACES RÁPIDOS","legal":"LEGAL","connect":"CONTACTO","privacy":"Política de privacidad","terms":"Términos de servicio","cookies":"Política de cookies","rights":"© 2026 FOCUS 2026. Todos los derechos reservados.","nameRequired":"Introduce tu nombre completo antes de realizar el pedido.","order":"Pedido"}};
+let currentLang = localStorage.getItem("focus2026_lang") || "en";
+let currentProduct = "habit";
+let currentTier = "normal";
+let appliedCoupon = null;
+
+function t(key) {
+  return (T[currentLang] && T[currentLang][key]) || T.en[key] || key;
+}
+
+function setLanguage(lang, fromGate=false) {
+  if (!T[lang]) return;
+  currentLang = lang;
+  localStorage.setItem("focus2026_lang", lang);
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if (T[lang][key] !== undefined) el.textContent = T[lang][key];
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    const key = el.dataset.i18nPlaceholder;
+    el.placeholder = T[lang][key] || el.placeholder;
+  });
+  document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  document.querySelectorAll("[data-gate-lang]").forEach(b => b.classList.toggle("active", b.dataset.gateLang === lang));
+  document.getElementById("gateText").textContent = t("gateText");
+  renderProducts();
+  updateTotal();
+  updateReportNote();
+  if (fromGate) document.getElementById("languageGate").classList.remove("hide");
+}
+
+function renderProducts() {
+  const grid = document.getElementById("productGrid");
+  grid.innerHTML = "";
+  const productEntries = Object.entries(FOCUS_DATA.products);
+
+  productEntries.forEach(([productKey, product]) => {
+    const article = document.createElement("article");
+    article.className = "product" + (productKey === currentProduct ? " featured" : "");
+    const tiers = Object.entries(product.tiers).map(([tierKey, tier]) => {
+      const label = tierKey === "premium" ? t("premium") : tierKey === "vip" ? t("vip") : t("normal");
+      const desc = tierKey === "premium" ? t("premiumDesc") : tierKey === "vip" ? t("vipDesc") : t("core");
+      const checked = productKey === currentProduct && tierKey === currentTier ? "checked" : "";
+      return `
+        <div class="tier">
+          <div class="tier-row">
+            <div class="tier-name">${label}</div>
+            <div class="price">$${tier.price.toFixed(2)}</div>
+          </div>
+          <div class="tier-desc">${desc}${tier.discount ? ` • ${tier.discount.toFixed(2)}% ${t("discount")}` : ""}</div>
+          <button class="select-tier" type="button" data-product="${productKey}" data-tier="${tierKey}">${checked ? "✓ " : ""}${t("select")}</button>
+        </div>`;
+    }).join("");
+
+    article.innerHTML = `
+      <div class="product-top">
+        <div class="badge ${productKey === "habit" ? "red" : ""}">${product.status[currentLang]}</div>
+        <div class="badge">${productKey === "habit" ? "🔥" : productKey === "task" ? "⚡" : "💰"}</div>
+      </div>
+      <h3>${product.name[currentLang]}</h3>
+      <div class="sub">${productKey === "habit" ? t("core") : t("launch")}</div>
+      <div class="tiers">${tiers}</div>`;
+    grid.appendChild(article);
+  });
+
+  document.querySelectorAll(".select-tier").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentProduct = btn.dataset.product;
+      currentTier = btn.dataset.tier;
+      appliedCoupon = null;
+      document.getElementById("couponInput").value = "";
+      document.getElementById("couponStatus").textContent = "";
+      document.getElementById("discountLine").textContent = "";
+      renderProducts();
+      updateTotal();
+    });
+  });
+}
+
+function getUsedCodes() {
+  try { return JSON.parse(localStorage.getItem("focus2026_used_codes") || "[]"); }
+  catch { return []; }
+}
+
+function saveUsedCode(code) {
+  const used = getUsedCodes();
+  if (!used.includes(code)) used.push(code);
+  localStorage.setItem("focus2026_used_codes", JSON.stringify(used));
+}
+
+function isUsed(code) {
+  return getUsedCodes().includes(code);
+}
+
+function findCoupon(code) {
+  const normalized = code.trim().toUpperCase();
+  if (!normalized) return null;
+  const tier = FOCUS_DATA.products[currentProduct].tiers[currentTier];
+  if (!tier.codeGroup) return null;
+  const validCodes = FOCUS_DATA.couponCodes[tier.codeGroup] || [];
+  if (!validCodes.includes(normalized)) return null;
+  if (isUsed(normalized)) return {used:true};
+  return {code:normalized, discount:tier.discount};
+}
+
+function applyCoupon() {
+  const input = document.getElementById("couponInput");
+  const status = document.getElementById("couponStatus");
+  const result = findCoupon(input.value);
+  if (!result) {
+    appliedCoupon = null;
+    status.textContent = t("invalid");
+    status.style.color = "#fca5a5";
+    updateTotal();
+    return;
+  }
+  if (result.used) {
+    appliedCoupon = null;
+    status.textContent = t("used");
+    status.style.color = "#fca5a5";
+    updateTotal();
+    return;
+  }
+  appliedCoupon = result;
+  status.textContent = `${t("applied")}: -${result.discount.toFixed(2)}%`;
+  status.style.color = "#86efac";
+  updateTotal();
+}
+
+function clearCoupon() {
+  appliedCoupon = null;
+  document.getElementById("couponInput").value = "";
+  document.getElementById("couponStatus").textContent = "";
+  updateTotal();
+}
+
+function updateTotal() {
+  const tier = FOCUS_DATA.products[currentProduct].tiers[currentTier];
+  const discount = appliedCoupon ? appliedCoupon.discount : 0;
+  const total = tier.price * (1 - discount / 100);
+  document.getElementById("totalPrice").textContent = "$" + total.toFixed(2);
+  document.getElementById("discountLine").textContent = discount ? `-${discount.toFixed(2)}% ${t("discount")} • ${tier.price.toFixed(2)} → ${total.toFixed(2)}` : "";
+}
+
+function checkout() {
+  const name = document.getElementById("fullName").value.trim();
+  const level = document.getElementById("level").value;
+  if (!name) {
+    showToast(t("nameRequired"));
+    document.getElementById("fullName").focus();
+    return;
+  }
+  const product = FOCUS_DATA.products[currentProduct];
+  const tier = product.tiers[currentTier];
+  const discount = appliedCoupon ? appliedCoupon.discount : 0;
+  const total = tier.price * (1 - discount / 100);
+  const coupon = appliedCoupon ? appliedCoupon.code : "NONE";
+  const message =
+    `${t("order")} — FOCUS 2026%0A` +
+    `Name: ${name}%0A` +
+    `Language: ${currentLang.toUpperCase()}%0A` +
+    `Level: ${level}%0A` +
+    `Product: ${product.name.en}%0A` +
+    `Package: ${tier.label}%0A` +
+    `Base price: ${tier.price.toFixed(2)} USD%0A` +
+    `Coupon: ${coupon}%0A` +
+    `Discount: ${discount.toFixed(2)}%%0A` +
+    `Total: ${total.toFixed(2)} USD`;
+
+  // Marking the coupon as used is intentionally done only after checkout is initiated.
+  // For true global one-time enforcement, replace this with server-side redemption.
+  if (appliedCoupon) saveUsedCode(appliedCoupon.code);
+
+  window.open(`https://wa.me/${FOCUS_DATA.whatsapp}?text=${message}`, "_blank", "noopener,noreferrer");
+}
+
+function reportUrl() {
+  return FOCUS_DATA.pdf[currentLang] || FOCUS_DATA.pdf.en;
+}
+
+function updateReportNote() {
+  document.getElementById("reportNote").textContent = `PDF: ${currentLang.toUpperCase()} • Level: ${document.getElementById("level").value}`;
+}
+
+function openReport(download=false) {
+  const url = reportUrl();
+  if (download) {
+    const a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.download = `FOCUS_Profiles_${currentLang.toUpperCase()}.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  } else {
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 3500);
+}
+
+function showLegal(type) {
+  const titles = {
+    privacy: t("privacy"),
+    terms: t("terms"),
+    cookies: t("cookies")
+  };
+  const text = {
+    privacy: "FOCUS 2026 uses the information you provide to process requests, personalize the experience, and communicate about your order. Do not enter sensitive personal information into public form fields.",
+    terms: "Digital products, pre-orders, and Academy access are subject to the purchase terms communicated at checkout. WhatsApp is used to receive order requests; payment is not processed by this page.",
+    cookies: "This page uses localStorage to remember the selected language and locally redeemed coupon codes. No analytics library is required by this single-file build."
+  };
+  showToast(`${titles[type]} — ${text[type]}`);
+}
+
+function toggleMobileMenu() {
+  const nav = document.querySelector(".navlinks");
+  nav.style.display = nav.style.display === "flex" ? "" : "flex";
+  nav.style.position = "absolute";
+  nav.style.top = "68px";
+  nav.style.left = "12px";
+  nav.style.right = "12px";
+  nav.style.flexDirection = "column";
+  nav.style.background = "#070d18";
+  nav.style.padding = "18px";
+  nav.style.border = "1px solid rgba(255,255,255,.12)";
+}
+
+document.querySelectorAll("[data-lang]").forEach(btn => {
+  btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+});
+document.querySelectorAll("[data-gate-lang]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    setLanguage(btn.dataset.gateLang);
+    document.querySelectorAll("[data-gate-lang]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  });
+});
+document.getElementById("enterSite").addEventListener("click", () => {
+  document.getElementById("languageGate").classList.add("hide");
+  document.body.classList.remove("gate-open");
+});
+document.getElementById("applyCoupon").addEventListener("click", applyCoupon);
+document.getElementById("clearCoupon").addEventListener("click", clearCoupon);
+document.getElementById("checkoutBtn").addEventListener("click", checkout);
+document.getElementById("viewReport").addEventListener("click", () => openReport(false));
+document.getElementById("downloadReport").addEventListener("click", () => openReport(true));
+document.getElementById("level").addEventListener("change", updateReportNote);
+document.getElementById("couponInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") applyCoupon();
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener("click", () => {
+    const nav = document.querySelector(".navlinks");
+    if (window.innerWidth <= 980) nav.style.display = "";
+  });
+});
+
+// Initialize.
+setLanguage(currentLang);
+renderProducts();
+updateTotal();
+updateReportNote();
+
+if (localStorage.getItem("focus2026_entered") === "1") {
+  document.getElementById("languageGate").classList.add("hide");
+  document.body.classList.remove("gate-open");
+}
+document.getElementById("enterSite").addEventListener("click", () => localStorage.setItem("focus2026_entered","1"));
+</script>
+</body>
+</html>
